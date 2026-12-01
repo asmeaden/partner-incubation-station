@@ -29,7 +29,7 @@
 
   document.body.insertAdjacentHTML("beforeend",
     '<footer class="site"><div class="wrap"><span>Partner Incubation Station. Microsoft Frontier Partner Incubation.</span>' +
-    '<nav aria-label="Footer">' + links + '<a href="index.html?welcome=1">Welcome and tour</a><a href="content-check.html">Content check (mock-up only)</a></nav></div></footer>' +
+    '<nav aria-label="Footer">' + links + '<a href="index.html?welcome=1">Welcome and tour</a><a href="content-check.html">Content check (mock-up only)</a><a href="site-map.html">Site map (mock-up only)</a></nav></div></footer>' +
     '<button class="help-btn" id="helpBtn" type="button" aria-expanded="false" aria-controls="dock"><i>?</i>Ask a question</button>' +
     '<div class="dock closed" id="dock" role="dialog" aria-label="Assistant">' +
       "<header><b>Ask the station</b><span>Answers from our practice guides. The team picks up anything that needs a person.</span></header>" +

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site map (internal) | Partner Incubation Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.panel{display:none}.panel.on{display:block}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow:auto;margin-bottom:22px}
+.diagram svg{max-width:none!important;height:auto;display:block;margin:0 auto}
+.detail-list{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 22px 18px}
+.detail-list h3{font-size:18px;margin:22px 0 4px}
+.detail-list h4{font-size:15px;margin:14px 0 4px;color:var(--ink-2)}
+.detail-list p{margin:0 0 6px;color:var(--ink-2);font-size:14.5px}
+.detail-list ol,.detail-list ul{margin:4px 0 8px;padding-left:22px;font-size:14.5px}
+.detail-list li{margin-bottom:3px}
+.rule{background:#fffaf0;border:1px dashed #e8c766;border-radius:12px;padding:12px 14px;font-size:14px;color:#5c4500;margin:10px 0}
+.tag2{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--muted);margin-left:6px}
+@media print{header.top,footer.site,.help-btn,.dock,.skip,.maptabs,.noprint{display:none!important}.panel{display:block!important;break-before:page}.diagram,.detail-list{box-shadow:none}}
+</style>
+</head>
+<body data-page="map">
+<main id="main">
+  <section class="area-hero" style="--c:var(--agent)">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / Site map</div>
+      <h1>Site map and journey flows</h1>
+      <p>Internal and mock-up only. Every diagram and question list here is generated from the same data the site uses, so it always matches what partners see. Use it to check the flows and wording with the team. Remove before launch.</p>
+    </div>
+  </section>
+  <section style="padding-block:32px 80px">
+    <div class="wrap">
+      <div class="maptabs noprint" role="tablist" id="tabs"></div>
+      <p class="noprint" style="margin:-6px 0 18px;font-size:14px;color:var(--muted)">Tip: <b>Print or save as PDF</b> prints every tab, one per page. <button class="btn line" type="button" onclick="print()" style="padding:5px 12px;font-size:13.5px;margin-left:6px">Print all</button></p>
+      <div id="panels"></div>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+<script src="data/journeys.js"></script>
+<script src="data/services.js"></script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: false, theme: "base", flowchart: { htmlLabels: true, curve: "basis", useMaxWidth: false },
+  themeVariables: { fontFamily: "Plus Jakarta Sans, Segoe UI, sans-serif", fontSize: "14px", primaryColor: "#ffffff", primaryBorderColor: "#d3d6e2", lineColor: "#6b7186" } });
+
+const J = window.JOURNEYS, KEYS = ["biz", "work", "agent", "fin"];
+const HEX = { biz: "#3366f0", work: "#0f9d84", agent: "#8a4ee6", fin: "#dc8a14" };
+const q = s => String(s == null ? "" : s).replace(/"/g, "'").replace(/[<>]/g, "").replace(/&/g, " and ");
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const txt = c => typeof c === "string" ? c : c.t;
+const svcName = id => (serviceById(id) || {}).name || id;
+
+/* Which services each plan recommends. Mirrors svcIds() in journey.html; update both together. */
+const PLAN_SERVICES = {
+  biz: { rule: "Top three capability gaps map to services; Offer Development Guidance is always added; AI Advisory with UBB is added once 40% or more checks are in place.",
+         map: { "Advisory and discovery skills": "advisory-guide", "Compete and positioning": "gtm", "Business case and ROI": "advisory-guide", "Use-case fit": "advisory-guide", "Task design and scenario build": "co-dev", "Value storytelling and readout": "case-study", "Value cadence and expansion": "offer-dev" },
+         always: ["offer-dev"], when: [["40%+ checks in place", "advisory-ubb"]] },
+  work: { rule: "Always recommends the same two services.", always: ["acm", "profitability"] },
+  agent: { rule: "Depends on the phase to focus on now.", when: [["Focus is Plan or Implement", "agent-dev"], ["Focus is Plan or Implement", "acm"], ["Focus is Plan or Implement", "co-dev"], ["Focus is Adopt, Manage or Improve", "acm"], ["Focus is Adopt, Manage or Improve", "factory"], ["Focus is Adopt, Manage or Improve", "economics"], ["Focus is Adopt, Manage or Improve", "case-study"]] },
+  fin: { rule: "Always recommends the same two services.", always: ["economics", "advisory-ubb"] }
+};
+const SCORING = {
+  biz: "Level from all checks: under 40% = Level 1, under 75% = Level 2, otherwise Level 3. Gaps are the three capabilities with the fewest checks (flagged ones first on ties). Offer = the template whose capabilities you scored highest on.",
+  work: "Focus now = the first phase that isn't (nearly) complete, i.e. with 2 or more checks missing. Compared with the rollout stage picked at the start.",
+  agent: "Scenarios placed on the matrix by impact and complexity; quick wins first. Focus now = the first phase with 2 or more checks missing.",
+  fin: "Focus area from customer maturity: Levels 1 to 2 = Control, Level 3 = Optimise, Level 4 = Plan, Level 5 = Optimise. Tool table lists every service not yet delivered, focus area first."
+};
+
+function siteFlow() {
+  return `flowchart TD
+  A(["Partner opens the link"]) --> W{{"First visit?"}}
+  W -- yes --> WEL["Welcome pop-up<br/>Thank you for being part of our community"]
+  WEL -- Take the tour --> TOUR["Guided tour<br/>8 steps"]
+  WEL -- Explore on my own --> HOME
+  TOUR --> HOME
+  W -- no --> HOME["Home page<br/>Header, journey board, fork, coming up"]
+  HOME --> F{{"Have you worked with us?"}}
+  F -- "Already worked with us" --> AREA["Service area page<br/>Business, Workforce, Agentic or FinOps"]
+  F -- "Starting fresh" --> BOARD["Journey board"]
+  BOARD --> JRN["Journey<br/>stops and questions"]
+  JRN --> PLAN["Your plan<br/>print or save as PDF"]
+  PLAN --> FIT["Services that fit your plan"]
+  AREA --> SVC["Service page<br/>group sessions, guide content, links"]
+  FIT --> SVC
+  SVC --> EV["Events<br/>formats, dates TBC"]
+  SVC --> TEAM["Talk to the team<br/>1:1 support"]
+  SVC -. "Mark as discussed" .-> AREA
+  AREA --> JRN
+  PLAN --> TEAM
+  HOME --> NAV["Top navigation"]
+  NAV --> N1["Practice Development"] & N2["FinOps"] & N3["Case Studies"] & N4["Events"] & N5["Resource Bank"] & N6["About us"]
+  classDef dark fill:#0d1430,color:#fff,stroke:#0d1430;
+  classDef amber fill:#fff4d6,stroke:#e8c766,color:#5c4500;
+  class WEL,PLAN dark; class F,W amber;`;
+}
+
+function journeyFlow(k) {
+  const L = J[k], c = HEX[k];
+  let s = `flowchart TD\n  S(["Start: ${q(L.name)}"])\n`;
+  let prev = "S";
+  L.stops.forEach((st, i) => {
+    const id = "s" + i, n = i + 1;
+    let detail = "";
+    if (st.type === "single") detail = "Pick one of " + st.options.length;
+    if (st.type === "multi") detail = "Pick any of " + (st.options ? st.options.length : L.stops.find(x => x.id === st.fromGroups).groups.length) + (st.quote ? " statements" : "");
+    if (st.type === "groups") detail = st.groups.length + " " + (st.groups.length > 1 ? { capability: "capabilities", phase: "phases", area: "areas" }[st.what] || st.what + "s" : st.what) + ", " + st.groups.reduce((a, g) => a + g.checks.length, 0) + " checks";
+    if (st.type === "matrix") detail = "Up to 3 scenarios rated on impact and complexity";
+    if (st.type === "plan") detail = "Results and recommendations";
+    s += `  ${prev} --> ${id}["<b>Stop ${n}: ${q(st.label)}</b><br/>${q(detail)}"]\n`;
+    if (st.type === "groups") {
+      s += `  ${id} -.- ${id}g["${st.groups.map((g, j) => n + "." + (j + 1) + " " + q(g.title)).join("<br/>")}"]\n  class ${id}g sub;\n`;
+    }
+    prev = id;
+  });
+  const ps = PLAN_SERVICES[k], ids = [...new Set([...(ps.always || []), ...(ps.when || []).map(w => w[1]), ...Object.values(ps.map || {})])];
+  s += `  ${prev} --> R{{"Services that fit your plan"}}\n`;
+  s += `  R --> V["${ids.map(id => q(svcName(id))).join("<br/>")}"]\n  class V svc;\n`;
+  s += `  R --> T(["Talk to the team: ${q(REVIEW.name)}"])\n`;
+  s += `  classDef default fill:#fff,stroke:${c},stroke-width:2px,color:#141a2e;\n  classDef sub fill:#f4f4f9,stroke:#d3d6e2,color:#3d4459;\n  classDef svc fill:#fff4d6,stroke:#e8c766,color:#5c4500;\n  class S,T default;`;
+  return s;
+}
+
+function servicesFlow() {
+  let s = "flowchart LR\n  REV([\"" + q(REVIEW.name) + "<br/>starting point for every partner\"])\n";
+  KEYS.forEach(k => { s += `  ${k}["${q(J[k].name)}"]\n  REV --> ${k}\n  style ${k} fill:${HEX[k]},color:#fff,stroke:${HEX[k]}\n`; });
+  SERVICES.forEach((v, i) => {
+    const cov = { covered: "From our guides", partly: "Partly in guides", none: "Not in guides" }[v.cover];
+    s += `  x${i}["${q(v.name)}<br/><small>${cov}</small>"]\n  class x${i} ${v.cover};\n`;
+    v.areas.forEach(a => { s += `  ${a} --> x${i}\n`; });
+  });
+  s += "  classDef covered fill:#e8f7ef,stroke:#1f9d62;\n  classDef partly fill:#fff4d6,stroke:#e8c766;\n  classDef none fill:#fdecea,stroke:#e2574c;";
+  return s;
+}
+
+function journeyDetail(k) {
+  const L = J[k];
+  let h = `<div class="detail-list"><h3>Every question in ${esc(L.name)}</h3><p>Built from: ${esc(L.source)}. ${esc(L.time)}.</p>`;
+  L.stops.forEach((st, i) => {
+    const n = i + 1;
+    h += `<h3>Stop ${n}: ${esc(st.label)}<span class="tag2">${st.type}</span></h3>`;
+    if (st.title) h += `<p><b>${esc(st.title)}</b> ${esc(st.sub || "")}</p>`;
+    if (st.options) h += "<ol>" + st.options.map(o => `<li>${esc(o.tag ? o.tag + ": " : "")}<b>${esc(o.name)}</b>${o.text ? " – " + esc(o.text) : ""}${o.kpi ? ` (KPI: ${esc(o.kpi)}; outcome: ${esc(o.outcome)})` : ""}</li>`).join("") + "</ol>";
+    if (st.fromGroups) h += "<ol>" + L.stops.find(x => x.id === st.fromGroups).groups.map(g => `<li>"${esc(g.say)}" <span class="tag2">${esc(g.title)}</span></li>`).join("") + "</ol>";
+    if (st.field) h += `<p>Optional text field: ${esc(st.field.label)}</p>`;
+    if (st.groups) st.groups.forEach((g, j) => {
+      h += `<h4>${n}.${j + 1} ${esc(g.title)} <span class="tag2">${esc(g.meta)}</span></h4><p>${esc(g.head)} ${esc(g.why)}</p><ol>` +
+        g.checks.map(c => `<li>${esc(txt(c))}${c.need ? ` <span class="tag2">need: ${esc(c.need)}</span>` : ""}</li>`).join("") + "</ol>";
+    });
+    if (st.type === "matrix") h += "<p>Quadrants: Quick win (high impact, low complexity), Business transformation (high, high), First success (low, low), Deprioritise (low, high).</p>";
+    if (st.type === "plan") {
+      h += `<div class="rule"><b>How the plan is worked out</b><br/>${esc(SCORING[k])}</div>`;
+      h += `<div class="rule"><b>Services recommended</b><br/>${esc(PLAN_SERVICES[k].rule)}<ul>` +
+        (PLAN_SERVICES[k].map ? Object.entries(PLAN_SERVICES[k].map).map(([g, id]) => `<li>Gap in ${esc(g)} → ${esc(svcName(id))}</li>`).join("") : "") +
+        (PLAN_SERVICES[k].always || []).map(id => `<li>Always → ${esc(svcName(id))}</li>`).join("") +
+        (PLAN_SERVICES[k].when || []).map(w => `<li>${esc(w[0])} → ${esc(svcName(w[1]))}</li>`).join("") + "</ul></div>";
+    }
+  });
+  return h + "</div>";
+}
+
+const PANELS = [["site", "Whole site", siteFlow(), ""]].concat(
+  KEYS.map(k => [k, J[k].short + " journey", journeyFlow(k), journeyDetail(k)]),
+  [["svc", "Services", servicesFlow(), '<div class="detail-list"><h3>Services and where they appear</h3><p>Each service appears on the area pages shown, and links to its service page. Colour shows how well our guides cover it (see Content check).</p></div>']]);
+
+document.getElementById("tabs").innerHTML = PANELS.map((p, i) => `<button class="chip" type="button" role="tab" data-p="${p[0]}" aria-pressed="${i === 0}">${p[1]}</button>`).join("");
+document.getElementById("panels").innerHTML = PANELS.map((p, i) => `<section class="panel on" id="p-${p[0]}"><h2 style="font-size:26px;margin:0 0 12px">${p[1]}</h2><div class="diagram"><pre class="mermaid">${esc(p[2])}</pre></div>${p[3]}</section>`).join("");
+await mermaid.run({ querySelector: ".mermaid" });
+document.querySelectorAll(".panel").forEach((x, i) => x.classList.toggle("on", i === 0));
+document.querySelectorAll("#tabs .chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#tabs .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".panel").forEach(x => x.classList.toggle("on", x.id === "p-" + b.dataset.p));
+}));
+window.SITEMAP_READY = true;
+</script>
+</body>
+</html>
