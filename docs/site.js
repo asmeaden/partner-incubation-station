@@ -2,12 +2,12 @@
    Pages set <body data-page="...">. No personal data is passed in links or stored. */
 (function () {
   var NAV = [
-    ["practice", "Practice Development", "index.html#journeys"],
-    ["fin", "FinOps", "area.html?a=fin"],
-    ["cases", "Case Studies", "case-studies.html"],
-    ["events", "Events", "events.html"],
-    ["resources", "Resource Bank", "resources.html"],
-    ["about", "About us", "team.html"]
+    ["practice", "Practice Development", "index.html#journeys", "Guided journeys that end in a plan"],
+    ["fin", "FinOps", "area.html?a=fin", "Pricing, cost and consumption"],
+    ["cases", "Case Studies", "case-studies.html", "Proof points from partners"],
+    ["events", "Events", "events.html", "Webinars, clinics and workshops"],
+    ["resources", "Resource Bank", "resources.html", "Every guide, tool and link"],
+    ["about", "About us", "team.html", "Who we are and how we help"]
   ];
   var page = document.body.getAttribute("data-page") || "home";
 
@@ -17,14 +17,17 @@
   var links = NAV.map(function (n) {
     return '<a href="' + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
   }).join("");
+  var menuLinks = NAV.map(function (n) {
+    return '<a href="' + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : "") + "><b>" + n[1] + "</b><span>" + n[3] + "</span></a>";
+  }).join("");
 
   document.body.insertAdjacentHTML("afterbegin",
     '<a class="skip" href="#main">Skip to main content</a>' +
     '<header class="top"><div class="wrap">' +
       '<a class="brand" href="index.html"><span class="mark">' + mark + "</span>Partner Incubation Station</a>" +
-      '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
-      '<nav id="site-nav" aria-label="Primary">' + links + "</nav>" +
       '<a class="cta" href="team.html#contact">Talk to the team</a>' +
+      '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>' +
+      '<nav id="site-nav" aria-label="Primary">' + menuLinks + '<a class="menu-cta" href="team.html#contact"><b>Talk to the team</b><span>Get 1:1 support</span></a></nav>' +
     "</div></header>");
 
   document.body.insertAdjacentHTML("beforeend",
@@ -40,9 +43,20 @@
     "</div>");
 
   var menuBtn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
-  menuBtn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menuBtn.addEventListener("click", function () {
+    var open = !nav.classList.contains("open");
+    setMenu(open);
+    if (open) nav.querySelector("a").focus();
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
   });
 
   // Assistant: scripted answers for the mock-up
