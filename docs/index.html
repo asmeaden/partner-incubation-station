@@ -38,7 +38,7 @@
       <div class="ticket" id="fork-new">
         <span class="lbl"><i style="--c:var(--biz)"></i>Starting fresh</span>
         <h2>Take a guided journey</h2>
-        <p>Answer a few questions at each stop and leave with a plan for your practice. Takes 10 to 15 minutes.</p>
+        <p>Answer a few questions at each stop and leave with a plan for your practice. Takes 10 to 20 minutes.</p>
         <div class="stub"><a class="btn amber" href="#board">Choose a journey</a><a class="btn line" href="team.html">Meet the team</a></div>
       </div>
       <div id="tour-video">
@@ -189,7 +189,7 @@
     cancelAnimationFrame(anim); trav.style.opacity = 0;
     if (!k) {
       svg.removeAttribute("data-focus"); detail.style.removeProperty("--c");
-      detail.innerHTML = '<span class="tag"><i></i>Four journeys</span><h3>Choose a journey to see its stops</h3><p>Each journey takes 10 to 15 minutes and ends with a plan you can print or save as a PDF.</p><p>Dotted links show where journeys share a stop.</p>';
+      detail.innerHTML = '<span class="tag"><i></i>Four journeys</span><h3>Choose a journey to see its stops</h3><p>Each journey takes 10 to 20 minutes and ends with a plan you can print or save as a PDF.</p><p>Dotted links show where journeys share a stop.</p>';
       return;
     }
     var L = J[k]; svg.setAttribute("data-focus", k); detail.style.setProperty("--c", L.color);

@@ -29,7 +29,7 @@ td ul{margin:0;padding-left:18px}
     <div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> / Content check</div>
       <h1>Content check</h1>
-      <p>Internal and mock-up only. How each service on slide 5 of the FY27 overview deck maps to our three practice guides, and what to feed back to the team. Remove this page before launch.</p>
+      <p>Internal and mock-up only. How each service on slide 5 of the FY27 overview deck maps to our five source decks, and what to feed back to the team. For where every journey step and link came from, see the <a href="site-map.html#src" style="color:inherit;text-decoration:underline">site map's Sources and links tab</a>. Remove this page before launch.</p>
     </div>
   </section>
   <section style="padding-block:36px 80px">
@@ -40,6 +40,9 @@ td ul{margin:0;padding-left:18px}
         <h2 style="margin:0 0 10px;font-size:22px">Other gaps across the site</h2>
         <ul>
           <li><b>Links missing from the adoption playbook:</b> the prioritisation matrix, envisioning template, business case steps, resistance guide, focus group questions, Copilot Studio Agents Report, Agent Management Essentials and Work Trend Index are named without links.</li>
+          <li><b>Agent Builder Playbook (new in v9):</b> written for the team rather than partners. Its templates and agents (Solution Design Document, Scenario Validation Rubric, deployment validation checklist, completed solution templates, SAGE agent) sit on internal SharePoint or Teams, so partners can't open them. Can we publish partner versions? Its Spark, Activate and Express offers and funding table (slides 8 to 10) are FY26 details, so we haven't used them until the team confirms they're current.</li>
+          <li><b>Agent 365 Partner Playbook (new in v9):</b> fills part of the agent architecture, governance, co-sell checklist and proof-point gaps, and adds a new Build and run stop to the Agentic journey. It says it isn't a deep technical manual, so reusable build patterns and a full factory model are still missing. The customer pitch deck link needs a partner portal sign-in.</li>
+          <li><b>Named in the decks but not linked:</b> Copilot Credit Estimator (FinOps guide slides 9 and 18; Agent 365 slides 10 and 14) and Opportunity Qualification Framework (Agent 365 slide 53).</li>
           <li><b>Workforce Transformation journey:</b> built from the short Copilot sections of the adoption playbook. A dedicated workforce guide would let it go deeper. A general Copilot adoption link is also needed.</li>
           <li><b>FY27 maturity model:</b> named in the services list but not in our decks.</li>
           <li><b>Group sessions:</b> every 1:many format is still to confirm, so the site shows formats, not dates.</li>
@@ -64,7 +67,7 @@ td ul{margin:0;padding-left:18px}
   document.getElementById("rows").innerHTML = all.map(function(s){
     return '<tr><td><a href="service.html?s=' + s.id + '">' + s.name + "</a></td><td>" + (s.areas || ["biz","work","agent","fin"]).map(function(a){ return J[a].short; }).join(", ") +
       '</td><td><span class="covpill ' + s.cover + '" style="margin:0"><i></i>' + COVER[s.cover] + "</span></td><td>" +
-      ((s.sources || []).length ? "<ul>" + s.sources.map(function(x){ return "<li>" + x[0] + ", " + x[1].toLowerCase() + ": " + x[2] + "</li>"; }).join("") + "</ul>" : "Nothing in our three decks") +
+      ((s.sources || []).length ? "<ul>" + s.sources.map(function(x){ return "<li>" + x[0] + ", " + x[1].toLowerCase() + ": " + x[2] + "</li>"; }).join("") + "</ul>" : "Nothing in our decks") +
       "</td><td>" + (s.note || "No gaps") + "</td></tr>";
   }).join("");
 })();
