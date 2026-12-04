@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site map (internal) | Partner Incubation Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.maptabs .chip b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#e2574c;color:#fff;font-size:11.5px}
+.panel{display:none}.panel.on{display:block}
+.panel>h2{font-size:26px;margin:0 0 6px}
+.panel>.lede{margin:0 0 18px;color:var(--ink-2);max-width:75ch}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow:auto;margin-bottom:22px}
+.diagram svg{max-width:none!important;height:auto;display:block;margin:0 auto}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 22px 18px;margin-bottom:22px}
+.box h3{font-size:19px;margin:22px 0 6px}
+.box h4{font-size:15px;margin:16px 0 4px;color:var(--ink-2)}
+.box p{margin:0 0 8px;color:var(--ink-2);font-size:14.5px}
+.box ol,.box ul{margin:4px 0 8px;padding-left:22px;font-size:14.5px}
+.box li{margin-bottom:3px}
+.rule{background:#fffaf0;border:1px dashed #e8c766;border-radius:12px;padding:12px 14px;font-size:14px;color:#5c4500;margin:10px 0}
+.tag2{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--ink-2);margin-left:6px;white-space:nowrap}
+.dk{display:inline-block;font-size:11.5px;font-weight:750;border-radius:6px;padding:1px 7px;color:#fff;background:var(--d,#6b7186);white-space:nowrap;margin-right:4px}
+.dk.site{background:#fff;color:#a0441d;border:1px dashed #e0a27f}
+.srcline{font-size:13px;color:var(--muted);margin:2px 0 8px}
+/* deck cards */
+.decks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.deck{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--d);border-radius:14px;padding:14px 14px 12px}
+.deck h3{font-size:15.5px;margin:6px 0 2px;line-height:1.25}
+.deck .file{font-size:12px;color:var(--muted);word-break:break-word;margin:0 0 10px}
+.deck dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13.5px}
+.deck dt{font-weight:750;text-align:right}.deck dd{margin:0;color:var(--ink-2)}
+.deck .new{font-size:11.5px;font-weight:750;background:var(--amber);color:var(--night);border-radius:999px;padding:1px 8px;margin-left:6px}
+.deck .aud{font-size:12.5px;color:var(--ink-2);margin:10px 0 0}
+.deck .warn{font-size:12.5px;color:#8a3b12;background:#fff3ec;border-radius:8px;padding:7px 9px;margin:8px 0 0}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.c{text-align:center}
+.tbl.svcgrid td:first-child{min-width:200px}
+.tbl.svcgrid td:nth-last-child(3){white-space:nowrap}
+#p-src .diagram svg{max-width:100%!important}
+.tbl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2)}
+.tblwrap{overflow-x:auto}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.ring{background:transparent;border:2.5px solid var(--c)}
+.cov{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;white-space:nowrap}
+.cov i{width:9px;height:9px;border-radius:50%}
+.cov.covered i{background:#1f9d62}.cov.partly i{background:var(--amber)}.cov.none i{background:#e2574c}
+.legend2{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:10px 0 0}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.miss{color:#b3261e;font-weight:650}
+/* examples */
+.exsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.exsel div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.exsel h3{font-size:14.5px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.exsel button{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px;cursor:pointer}
+.exsel button b{display:block;font-size:14px}
+.exsel button span{color:var(--muted);font-size:12.5px}
+.exsel button[aria-pressed="true"]{border-color:var(--night);box-shadow:inset 3px 0 0 var(--night);background:#f4f5fb}
+.exframe{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.exframe .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.exframe iframe{display:block;width:100%;border:0;min-height:600px}
+@media (max-width:1100px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.exsel{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.decks,.exsel{grid-template-columns:1fr}}
+@media print{header.top,footer.site,.help-btn,.dock,.skip,.maptabs,.noprint{display:none!important}.panel{display:block!important;break-before:page}.diagram,.box{box-shadow:none}}
+</style>
+</head>
+<body data-page="map">
+<main id="main">
+  <section class="area-hero" style="--c:var(--agent)">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / Site map</div>
+      <h1>Site map, sources and example plans</h1>
+      <p>Internal and mock-up only. Everything here is generated from the same data the site uses, so it always matches what partners see. Use it to check the flows, sources and wording with the team. Remove before launch.</p>
+    </div>
+  </section>
+  <section style="padding-block:32px 80px">
+    <div class="wrap">
+      <div class="maptabs noprint" role="tablist" id="tabs"></div>
+      <p class="noprint" style="margin:-6px 0 18px;font-size:14px;color:var(--muted)"><button class="btn line" type="button" onclick="print()" style="padding:5px 12px;font-size:13.5px">Print all tabs</button> Prints or saves every tab as a PDF, one per page.</p>
+      <div id="panels"></div>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+<script src="data/journeys.js"></script>
+<script src="data/services.js"></script>
+<script src="data/link-sources.js"></script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: false, theme: "base", flowchart: { htmlLabels: true, curve: "linear", useMaxWidth: false, nodeSpacing: 36, rankSpacing: 44 },
+  themeVariables: { fontFamily: "Plus Jakarta Sans, Segoe UI, sans-serif", fontSize: "14px", primaryColor: "#ffffff", primaryBorderColor: "#d3d6e2", lineColor: "#8b90a3" } });
+
+const J = window.JOURNEYS, KEYS = ["biz", "work", "agent", "fin"], SRC = window.JOURNEY_SOURCES, LS = window.LINK_SOURCES;
+const HEX = { biz: "#3366f0", work: "#0f9d84", agent: "#8a4ee6", fin: "#dc8a14" };
+const DECK = Object.fromEntries(DECK_LIST.map(d => [d.key, d]));
+const SHORT = { ADV: "AI Advisory guide", ACM: "Adoption playbook", FIN: "FinOps guide", A365: "Agent 365 playbook", AB: "Agent Builder playbook" };
+const KEY_BY_NAME = Object.fromEntries(DECK_LIST.map(d => [d.name, d.key]));
+const q = s => String(s == null ? "" : s).replace(/"/g, "'").replace(/[<>]/g, "").replace(/&/g, " and ");
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const txt = c => typeof c === "string" ? c : c.t;
+const svcName = id => (serviceById(id) || {}).name || id;
+const dk = (key, slides) => key ? `<span class="dk" style="--d:${DECK[key].color}" title="${esc(DECK[key].name)}">${key}${slides ? " " + esc(slides) : ""}</span>` : `<span class="dk site">Site</span>`;
+const mdk = (key, slides) => key ? `<b>${key} ${q(slides)}</b>` : `<i>written for the site</i>`;
+const srcOf = (k, id) => (SRC[k] || {})[id] || [];
+const srcHTML = list => list.length ? list.map(s => dk(s[0], s[1]) + (s[2] ? `<span style="color:var(--muted)">${esc(s[2])}</span> ` : "")).join(" ") : '<span class="miss">No source recorded</span>';
+
+/* Which services each plan recommends. Mirrors svcIds() in journey.html; update both together. */
+const PLAN_SERVICES = {
+  biz: { rule: "Top three capability gaps map to services; Offer Development Guidance is always added; AI Advisory with UBB is added once 40% or more checks are in place.",
+         map: { "Advisory and discovery skills": "advisory-guide", "Compete and positioning": "gtm", "Business case and ROI": "advisory-guide", "Use-case fit": "advisory-guide", "Task design and scenario build": "co-dev", "Value storytelling and readout": "case-study", "Value cadence and expansion": "offer-dev" },
+         always: ["offer-dev"], when: [["40%+ checks in place", "advisory-ubb"]] },
+  work: { rule: "Always recommends the same two services.", always: ["acm", "profitability"] },
+  agent: { rule: "The weakest Build and run step adds one service, then the rest depends on the change phase to focus on now.",
+         map: { "Design the agent": "agent-dev", "Build and validate": "agent-dev", "Govern and operate with Agent 365": "factory", "Package and repeat": "gtm" },
+         when: [["Focus is Plan or Implement", "agent-dev"], ["Focus is Plan or Implement", "acm"], ["Focus is Plan or Implement", "co-dev"], ["Focus is Adopt, Manage or Improve", "acm"], ["Focus is Adopt, Manage or Improve", "factory"], ["Focus is Adopt, Manage or Improve", "economics"], ["Focus is Adopt, Manage or Improve", "case-study"]] },
+  fin: { rule: "Always recommends the same two services.", always: ["economics", "advisory-ubb"] }
+};
+const SCORING = {
+  biz: "Level from all checks: under 40% = Level 1, under 75% = Level 2, otherwise Level 3. Gaps are the three capabilities with the fewest checks (flagged ones first on ties). Offer = the template whose capabilities you scored highest on.",
+  work: "Focus now = the first phase that isn't (nearly) complete, i.e. with 2 or more checks missing. Compared with the rollout stage picked at the start.",
+  agent: "Scenarios placed on the matrix by impact and complexity; quick wins first. Build and run gap = the step with the fewest checks, among steps with 2 or more missing. Focus now = the first change phase with 2 or more checks missing.",
+  fin: "Focus area from customer maturity: Levels 1 to 2 = Control, Level 3 = Optimise, Level 4 = Plan, Level 5 = Optimise. Tool table lists every service not yet delivered, focus area first."
+};
+const planServiceIds = k => { const ps = PLAN_SERVICES[k]; return [...new Set([...(ps.always || []), ...Object.values(ps.map || {}), ...(ps.when || []).map(w => w[1])])]; };
+
+/* Resources named in the decks without a link: where they're mentioned. */
+const NAMED = {
+  "Copilot adoption resources": ["ACM", "40"], "Agent scenario prioritisation matrix": ["ACM", "35"], "Agentic solution envisioning template": ["ACM", "36 to 37"],
+  "Steps to build a business case for agents": ["ACM", "9"], "Microsoft 365 Copilot Agent Management Essentials": ["ACM", "10"], "Addressing resistance to agent adoption": ["ACM", "41"],
+  "Focus group and survey questions": ["ACM", "42"], "Copilot Studio Agents Report": ["ACM", "23, 28 and 43"], "Work Trend Index 2025: the Frontier Firm": ["ACM", "30 and 45"],
+  "Solution Design Document template": ["AB", "16"], "Deployment validation checklist": ["AB", "18"], "Completed agent solution templates": ["AB", "21"]
+};
+const NOT_USED = [
+  ["Copilot Credit Estimator", [["FIN", "9 and 18"], ["A365", "10 and 14"]], "Named but not linked. Would sit with the Copilot Credit Planning Model."],
+  ["Opportunity Qualification Framework", [["A365", "53"]], "Named but not linked. Would suit GTM & Co-Sell Readiness."],
+  ["Agent Builder internal templates and agents", [["AB", "11 to 18"]], "Around 15 SharePoint, Teams, Power BI and internal Copilot links (Solution Scenario Worksheet, Scenario Validation Rubric, SAGE agent and more). Internal only, so not shown to partners."]
+];
+
+/* Every resource on the site, and where it's used */
+function allResources() {
+  const map = new Map();
+  const add = (r, where) => { if (!r) return; const key = r[0] + "|" + (r[1] || ""); if (!map.has(key)) map.set(key, { name: r[0], url: r[1], type: r[2], where: new Set() }); map.get(key).where.add(where); };
+  KEYS.forEach(k => J[k].stops.forEach(st => (st.groups || []).forEach(g => {
+    (g.res || []).forEach(r => add(r, J[k].short + ": " + g.title));
+    g.checks.forEach(c => (c.tools || []).forEach(r => add(r, J[k].short + ": " + g.title)));
+  })));
+  SERVICES.forEach(s => (s.self || []).forEach(r => add(r, "Service: " + s.name)));
+  return [...map.values()].sort((a, b) => (!!a.url - !!b.url) || a.name.localeCompare(b.name));
+}
+const RES = allResources();
+const missingCount = RES.filter(r => !r.url).length;
+
+/* ---------- Whole site ---------- */
+function siteFlow() {
+  return `flowchart TD
+  A(["Partner opens the link"]) --> WEL["Welcome pop-up, first visit only<br/>Thank you for being part of our community"]
+  WEL --> TOUR["Optional guided tour, 8 steps"]
+  TOUR --> HOME["Home page<br/>journey board, two ways in, coming up"]
+  HOME --> F{{"Have you worked with us?"}}
+  F -- "Yes: already worked with us" --> AREA["Service area page<br/>Business, Workforce, Agentic or FinOps"]
+  F -- "No: starting fresh" --> JRN["Guided journey<br/>10 to 20 minutes, saved on this device"]
+  AREA --> SVC["Service page<br/>group sessions, guide content, links"]
+  JRN --> PLAN["Your plan<br/>print or save as PDF"]
+  PLAN --> SVC
+  SVC --> EV["Events<br/>formats, dates to confirm"]
+  SVC --> TEAM(["Talk to the team<br/>1:1 support"])
+  MENU["Menu, on every page<br/>Practice Development, FinOps, Case Studies,<br/>Events, Resource Bank, About us"]
+  classDef dark fill:#0d1430,color:#fff,stroke:#0d1430;
+  classDef amber fill:#fff4d6,stroke:#e8c766,color:#5c4500;
+  classDef quiet fill:#f4f4f9,stroke:#d3d6e2,color:#3d4459;
+  class WEL,PLAN dark; class F amber; class MENU quiet;`;
+}
+
+/* ---------- Journeys ---------- */
+function journeyFlow(k) {
+  const L = J[k], c = HEX[k];
+  let s = `flowchart TD\n  S(["Start: ${q(L.name)}"])\n`, prev = "S";
+  L.stops.forEach((st, i) => {
+    const id = "s" + i, n = i + 1;
+    let detail = "";
+    if (st.type === "single") detail = "Pick one of " + st.options.length;
+    if (st.type === "multi") detail = "Pick any of " + (st.options ? st.options.length : L.stops.find(x => x.id === st.fromGroups).groups.length) + (st.quote ? " statements" : "");
+    if (st.type === "groups") detail = st.groups.length + " " + ({ capability: "capabilities", phase: "phases", area: "areas", step: "steps" }[st.what] || st.what) + ", " + st.groups.reduce((a, g) => a + g.checks.length, 0) + " checks";
+    if (st.type === "matrix") detail = "Up to 3 scenarios rated on impact and complexity";
+    if (st.type === "plan") detail = "Results and recommendations";
+    let lines = `<b>Stop ${n}: ${q(st.label)}</b><br/>${q(detail)}`;
+    if (st.type === "groups") lines += "<br/>" + st.groups.map((g, j) => { const sr = srcOf(k, st.id + "." + g.id)[0] || []; return `${n}.${j + 1} ${q(g.title)}, ${mdk(sr[0], sr[1])}`; }).join("<br/>");
+    else { const sr = srcOf(k, st.id)[0]; if (sr) lines += "<br/>" + mdk(sr[0], sr[1]); }
+    s += `  ${prev} --> ${id}["${lines}"]\n`;
+    prev = id;
+  });
+  s += `  ${prev} --> V["<b>Services that fit your plan</b><br/>${planServiceIds(k).map(id => q(svcName(id))).join("<br/>")}"]\n  class V svc;\n`;
+  s += `  V --> T(["Talk to the team: ${q(REVIEW.name)}"])\n`;
+  s += `  classDef default fill:#fff,stroke:${c},stroke-width:2px,color:#141a2e,text-align:left;\n  classDef svc fill:#fff4d6,stroke:#e8c766,color:#5c4500;`;
+  return s;
+}
+
+function journeyDetail(k) {
+  const L = J[k];
+  let h = `<div class="box"><h3>Every question in ${esc(L.name)}</h3><p>Built from: ${esc(L.source)}. ${esc(L.time)}. Deck tags show the source deck and slides; <span class="dk site">Site</span> means it was written for the site.</p>`;
+  L.stops.forEach((st, i) => {
+    const n = i + 1;
+    h += `<h3>Stop ${n}: ${esc(st.label)}<span class="tag2">${st.type}</span></h3>`;
+    if (st.type !== "groups") h += `<p class="srcline">Source: ${srcHTML(srcOf(k, st.id))}</p>`;
+    if (st.title) h += `<p><b>${esc(st.title)}</b> ${esc(st.sub || "")}</p>`;
+    if (st.options) h += "<ol>" + st.options.map(o => `<li>${esc(o.tag ? o.tag + ": " : "")}<b>${esc(o.name)}</b>${o.text ? ": " + esc(o.text) : ""}${o.kpi ? ` (KPI: ${esc(o.kpi)}; outcome: ${esc(o.outcome)})` : ""}</li>`).join("") + "</ol>";
+    if (st.fromGroups) h += "<ol>" + L.stops.find(x => x.id === st.fromGroups).groups.map(g => `<li>"${esc(g.say)}" <span class="tag2">${esc(g.title)}</span></li>`).join("") + "</ol>";
+    if (st.field) h += `<p>Optional text field: ${esc(st.field.label)}</p>`;
+    if (st.groups) st.groups.forEach((g, j) => {
+      h += `<h4>${n}.${j + 1} ${esc(g.title)} <span class="tag2">${esc(g.meta)}</span></h4><p class="srcline">Source: ${srcHTML(srcOf(k, st.id + "." + g.id))}</p><p>${esc(g.head)} ${esc(g.why)}</p><ol>` +
+        g.checks.map(c => `<li>${esc(txt(c))}${c.need ? ` <span class="tag2">need: ${esc(c.need)}</span>` : ""}</li>`).join("") + "</ol>";
+    });
+    if (st.type === "matrix") h += "<p>Quadrants: Quick win (high impact, low complexity), Business transformation (high, high), First success (low, low), Deprioritise (low, high).</p>";
+    if (st.type === "plan") {
+      const ps = PLAN_SERVICES[k];
+      h += `<div class="rule"><b>How the plan is worked out</b><br/>${esc(SCORING[k])}</div>`;
+      h += `<div class="rule"><b>Services recommended</b><br/>${esc(ps.rule)}<ul>` +
+        (ps.map ? Object.entries(ps.map).map(([g, id]) => `<li>Gap in ${esc(g)} → ${esc(svcName(id))}</li>`).join("") : "") +
+        (ps.always || []).map(id => `<li>Always → ${esc(svcName(id))}</li>`).join("") +
+        (ps.when || []).map(w => `<li>${esc(w[0])} → ${esc(svcName(w[1]))}</li>`).join("") + "</ul></div>";
+    }
+  });
+  return h + "</div>";
+}
+
+/* ---------- Sources ---------- */
+function deckStats(key) {
+  const name = DECK[key].name;
+  const steps = KEYS.reduce((a, k) => a + Object.values(SRC[k]).filter(l => l.some(s => s[0] === key)).length, 0);
+  const svcs = [REVIEW].concat(SERVICES).filter(s => (s.sources || []).some(x => x[0] === name)).length;
+  const links = Object.values(LS).filter(v => v[key]).length;
+  const named = Object.values(NAMED).filter(v => v[0] === key).length;
+  return { steps, svcs, links, named };
+}
+function sourcesFlow() {
+  // Decks feed journeys; journeys lead to plans and service pages; those link out to the Resource Bank.
+  const order = ["ADV", "FIN", "ACM", "A365", "AB"], jorder = ["biz", "fin", "work", "agent"];
+  let s = "flowchart LR\n";
+  s += "  subgraph D[\"Source decks\"]\n    direction TB\n" + order.map(k => { const d = DECK[k]; return `    ${k}["<b>${q(d.name)}</b><br/>${d.slides} slides${d.added ? ", new in v9" : ""}"]`; }).join("\n") + "\n  end\n";
+  s += "  subgraph JJ[\"Journeys\"]\n    direction TB\n" + jorder.map(k => `    j${k}["<b>${q(J[k].name)}</b>"]`).join("\n") + "\n  end\n";
+  s += `  SV["<b>Plans and service pages</b><br/>${SERVICES.length} services"]\n  RB["<b>Resource Bank</b><br/>${RES.filter(r => r.url).length} links<br/>${missingCount} links to confirm"]\n`;
+  const edges = [];
+  order.forEach(k => jorder.forEach(j => { if (Object.values(SRC[j]).some(l => l.some(x => x[0] === k))) edges.push([k, "j" + j, DECK[k].color]); }));
+  jorder.forEach(j => edges.push(["j" + j, "SV", HEX[j]]));
+  edges.push(["SV", "RB", "#0d1430"]);
+  edges.forEach(e => { s += `  ${e[0]} --> ${e[1]}\n`; });
+  edges.forEach((e, i) => { s += `  linkStyle ${i} stroke:${e[2]},stroke-width:2.5px\n`; });
+  order.forEach(k => { s += `  style ${k} fill:#fff,stroke:${DECK[k].color},stroke-width:3px\n`; });
+  jorder.forEach(k => { s += `  style j${k} fill:${HEX[k]},color:#fff,stroke:${HEX[k]}\n`; });
+  s += "  style SV fill:#0d1430,color:#fff,stroke:#0d1430\n  style RB fill:#0d1430,color:#fff,stroke:#0d1430\n  style D fill:#f7f8fc,stroke:#d3d6e2\n  style JJ fill:#f7f8fc,stroke:#d3d6e2";
+  return s;
+}
+function sourcesDetail() {
+  let h = '<div class="decks">' + DECK_LIST.map(d => {
+    const st = deckStats(d.key);
+    return `<div class="deck" style="--d:${d.color}">${dk(d.key)}${d.added ? '<span class="new">New in v9</span>' : ""}<h3>${esc(d.name)}</h3><p class="file">${esc(d.file)}, ${d.slides} slides</p>
+      <dl><dt>${st.steps}</dt><dd>journey steps</dd><dt>${st.svcs}</dt><dd>services</dd><dt>${st.links}</dt><dd>links used on the site</dd><dt>${st.named}</dt><dd>named without a link</dd></dl>
+      <p class="aud">${esc(d.audience)}</p>${d.note ? `<p class="warn">${esc(d.note)}</p>` : ""}</div>`;
+  }).join("") + "</div>";
+
+  // Missing links
+  const miss = RES.filter(r => !r.url);
+  h += `<div class="box"><h3>Links to confirm (${miss.length})</h3><p>Resources the site names but can't link to, because the deck names them without a link. Partners see "Link to confirm". Each needs a public link, or we remove it.</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Resource</th><th>Type</th><th>Named in</th><th>Used on the site</th></tr></thead><tbody>` +
+    miss.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.type)}</td><td>${NAMED[r.name] ? dk(NAMED[r.name][0], NAMED[r.name][1]) : '<span class="miss">Not found</span>'}</td><td>${[...r.where].map(esc).join("<br/>")}</td></tr>`).join("") +
+    `</tbody></table></div>
+    <h4>Named in the decks but not on the site</h4><div class="tblwrap"><table class="tbl"><tbody>` +
+    NOT_USED.map(r => `<tr><td style="width:28%"><b>${esc(r[0])}</b></td><td style="width:22%">${r[1].map(x => dk(x[0], x[1])).join(" ")}</td><td>${esc(r[2])}</td></tr>`).join("") + "</tbody></table></div></div>";
+
+  // Written for the site
+  const site = [];
+  KEYS.forEach(k => Object.entries(SRC[k]).forEach(([id, list]) => list.forEach(s => { if (s[2] && (!s[0] || /written|adapted/i.test(s[2]))) site.push([J[k].short, id, s]); })));
+  h += `<div class="box"><h3>Content written or adapted for the site (${site.length})</h3><p>Not lifted straight from a slide. Worth a team check for accuracy and tone.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Journey</th><th>Step</th><th>Source</th><th>Note</th></tr></thead><tbody>` +
+    site.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(stepLabel(x[0], x[1]))}</td><td>${dk(x[2][0], x[2][1])}</td><td>${esc(x[2][2])}</td></tr>`).join("") + "</tbody></table></div></div>";
+
+  // Deck by deck
+  h += '<div class="box"><h3>Deck by deck: where each one is used</h3>';
+  DECK_LIST.forEach(d => {
+    const rows = [];
+    KEYS.forEach(k => Object.entries(SRC[k]).forEach(([id, list]) => list.forEach(s => { if (s[0] === d.key) rows.push(["Journey", J[k].short + ": " + stepLabel(J[k].short, id), s[1]]); })));
+    [REVIEW].concat(SERVICES).forEach(sv => (sv.sources || []).forEach(x => { if (x[0] === d.name) rows.push(["Service", sv.name + ": " + x[2], x[1].replace(/^Slides? /, "")]); }));
+    Object.entries(LS).forEach(([u, v]) => { if (v[d.key]) { const r = RES.find(x => x.url === u); rows.push(["Link", (r ? r.name : u), v[d.key].join(", ")]); } });
+    h += `<h4>${dk(d.key)} ${esc(d.name)} <span class="tag2">${rows.length} uses</span></h4>` + (rows.length ? `<div class="tblwrap"><table class="tbl"><thead><tr><th style="width:90px">Used as</th><th>Where on the site</th><th style="width:130px">Slides</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("") + "</tbody></table></div>" : "<p>Not used yet.</p>");
+  });
+  return h + "</div>";
+}
+function stepLabel(short, id) {
+  const k = KEYS.find(x => J[x].short === short), [stId, gId] = id.split(".");
+  const i = J[k].stops.findIndex(s => s.id === stId), st = J[k].stops[i];
+  if (!st) return id;
+  if (!gId) return `Stop ${i + 1}: ${st.label}`;
+  const j = st.groups.findIndex(g => g.id === gId);
+  return `${i + 1}.${j + 1} ${st.groups[j].title}`;
+}
+
+/* ---------- Services ---------- */
+function servicesGrid() {
+  const rec = Object.fromEntries(KEYS.map(k => [k, planServiceIds(k)]));
+  const row = s => {
+    const decks = [...new Set((s.sources || []).map(x => KEY_BY_NAME[x[0]]))];
+    const self = s.self || [], linked = self.filter(r => r[1]).length;
+    return `<tr><td><a href="service.html?s=${s.id}"><b>${esc(s.name)}</b></a></td>` +
+      KEYS.map(k => `<td class="c" style="--c:${HEX[k]}">${(s.areas || []).includes(k) ? `<span class="dot" title="On the ${J[k].short} area page"></span>` : ""}</td>`).join("") +
+      KEYS.map(k => `<td class="c" style="--c:${HEX[k]}">${rec[k].includes(s.id) ? `<span class="dot ring" title="Can be recommended by the ${J[k].short} plan"></span>` : ""}</td>`).join("") +
+      `<td><span class="cov ${s.cover}"><i></i>${esc(COVER[s.cover] || "")}</span></td><td>${decks.map(x => dk(x)).join("")}</td><td>${linked} linked${self.length - linked ? `, <span class="miss">${self.length - linked} to confirm</span>` : ""}</td></tr>`;
+  };
+  return `<div class="box" style="padding-top:12px"><div class="tblwrap"><table class="tbl svcgrid"><thead>
+    <tr><th rowspan="2">Service</th><th colspan="4" style="text-align:center">On area page</th><th colspan="4" style="text-align:center">Recommended by plan</th><th rowspan="2">Guide coverage</th><th rowspan="2">Source decks</th><th rowspan="2">Self-serve links</th></tr>
+    <tr>${KEYS.concat(KEYS).map(k => `<th class="c" style="color:${HEX[k]}">${J[k].short}</th>`).join("")}</tr></thead><tbody>` +
+    `<tr><td><b>${esc(REVIEW.name)}</b><br/><span style="font-size:13px;color:var(--muted)">Starting point for every partner; every plan ends with it</span></td><td colspan="8" class="c" style="color:var(--muted);font-size:13px">All areas and all plans</td><td><span class="cov ${REVIEW.cover}"><i></i>${esc(COVER[REVIEW.cover])}</span></td><td>${[...new Set(REVIEW.sources.map(x => KEY_BY_NAME[x[0]]))].map(x => dk(x)).join("")}</td><td></td></tr>` +
+    SERVICES.map(row).join("") + `</tbody></table></div>
+    <div class="legend2"><span><i class="dot" style="--c:#6b7186"></i>Listed on that area page</span><span><i class="dot ring" style="--c:#6b7186"></i>Can be recommended by that journey's plan</span><span>Open a service name to see its page</span></div></div>`;
+}
+
+/* ---------- Example plans ---------- */
+function examplesPanel() {
+  return '<div class="exsel noprint" id="exsel">' + KEYS.map(k => `<div><h3><span class="dot" style="--c:${HEX[k]}"></span>${esc(J[k].short)}</h3>` +
+    JOURNEY_EXAMPLES[k].map((e, i) => `<button type="button" data-k="${k}" data-i="${i}" aria-pressed="false"><b>${esc(e.name)}</b><span>${esc(e.who)}</span></button>`).join("") + "</div>").join("") +
+    '</div><div class="exframe"><div class="bar"><span id="exlabel"></span><a class="btn line noprint" id="exopen" target="_blank" style="padding:5px 12px;font-size:13.5px">Open full page</a></div><iframe id="exif" title="Example plan" loading="lazy"></iframe></div>' +
+    '<p class="srcline" style="margin-top:10px">Example answers are made up and stored in data/journeys.js (JOURNEY_EXAMPLES). The plan is built by the real journey logic, so it updates whenever the journeys change. Nothing is saved to the browser.</p>';
+}
+function showExample(k, i) {
+  const url = `journey.html?j=${k}&example=${i}`, f = document.getElementById("exif");
+  document.querySelectorAll("#exsel button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k && +b.dataset.i === i));
+  document.getElementById("exlabel").innerHTML = `<b>${esc(J[k].name)}</b>: ${esc(JOURNEY_EXAMPLES[k][i].name)}`;
+  document.getElementById("exopen").href = url;
+  f.onload = () => { const fit = () => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + "px"; } catch (e) {} }; fit(); setTimeout(fit, 700); };
+  f.src = url + "&embed=1";
+}
+
+/* ---------- Build the page ---------- */
+const PANELS = [
+  ["site", "Whole site", "How a partner moves through the site. Every page also has the Menu.", siteFlow(), ""],
+  ["src", `Sources and links<b>${missingCount}</b>`, "Where every journey step, service and link came from, across our five decks, and which links are still missing. Line colours show which deck feeds which journey; the cards below count every use.", sourcesFlow(), sourcesDetail()]
+].concat(
+  KEYS.map(k => [k, J[k].short + " journey", "Stops in order, with the source deck and slides for each one. Deck keys: " + DECK_LIST.map(d => d.key + " = " + d.name).join("; ") + ".", journeyFlow(k), journeyDetail(k)]),
+  [["svc", "Services", "Every service, where it appears, which plans recommend it and how well the decks cover it.", null, servicesGrid()],
+   ["ex", "Example plans", "Two worked examples per area, so the team can see exactly what a partner receives.", null, examplesPanel()]]);
+
+const plain = s => s.replace(/<b>.*<\/b>/, "");
+document.getElementById("tabs").innerHTML = PANELS.map((p, i) => `<button class="chip" type="button" role="tab" data-p="${p[0]}" aria-pressed="${i === 0}">${p[1]}</button>`).join("");
+document.getElementById("panels").innerHTML = PANELS.map(p => `<section class="panel on" id="p-${p[0]}"><h2>${plain(p[1])}</h2><p class="lede">${esc(p[2])}</p>${p[3] ? `<div class="diagram"><pre class="mermaid">${esc(p[3])}</pre></div>` : ""}${p[4]}</section>`).join("");
+await mermaid.run({ querySelector: ".mermaid" });
+document.querySelectorAll(".panel").forEach((x, i) => x.classList.toggle("on", i === 0));
+function openTab(id) {
+  document.querySelectorAll("#tabs .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.p === id));
+  document.querySelectorAll(".panel").forEach(x => x.classList.toggle("on", x.id === "p-" + id));
+  if (id === "ex" && !document.getElementById("exif").src) showExample("biz", 0);
+}
+document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { openTab(b.dataset.p); history.replaceState(null, "", "#" + b.dataset.p); } });
+document.getElementById("exsel").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showExample(b.dataset.k, +b.dataset.i); });
+if (location.hash && document.getElementById("p-" + location.hash.slice(1))) openTab(location.hash.slice(1));
+window.SITEMAP_READY = true;
+</script>
+</body>
+</html>

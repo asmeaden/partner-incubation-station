@@ -12,9 +12,10 @@
 </head>
 <body data-page="practice">
 <script>
-  var JK = new URLSearchParams(location.search).get("j") || "biz";
+  var QS = new URLSearchParams(location.search), JK = QS.get("j") || "biz", EX = QS.get("example");
   if (["biz","work","agent","fin"].indexOf(JK) < 0) JK = "biz";
   if (JK === "fin") document.body.setAttribute("data-page", "fin");
+  if (QS.get("embed")) document.body.classList.add("embed");
 </script>
 
 <main id="main">
@@ -60,9 +61,22 @@
   // ---------- State ----------
   var KEY = "pis-v6-" + JK;
   function blank(){ return { i: 0, seen: 0, a: {}, p: {} }; }
-  var S; try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { S = blank(); }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var S, example = EX != null && window.JOURNEY_EXAMPLES && JOURNEY_EXAMPLES[JK] ? JOURNEY_EXAMPLES[JK][+EX] : null;
+  if (example) {
+    // Example answers for the team: shown straight at the plan and never saved
+    S = { i: STOPS.length - 1, seen: STOPS.length - 1, a: {}, p: {} };
+    Object.keys(example.a).forEach(function(k){
+      var v = example.a[k];
+      if (v && typeof v === "object" && !Array.isArray(v)) { var o = {}; Object.keys(v).forEach(function(g){ o[g] = v[g].split("").map(function(c){ return c === "1"; }); }); v = o; }
+      S.a[k] = JSON.parse(JSON.stringify(v));
+    });
+  } else { try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { S = blank(); } }
+  function save(){ if (example) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   $("restart").onclick = function(){ if (confirm("Clear your answers and start this journey again?")) { S = blank(); save(); go(0); } };
+  if (example) {
+    $("restart").remove();
+    $("jmeta").insertAdjacentHTML("beforeend", '<span class="pill" style="background:var(--amber);color:var(--night)">Example plan: ' + esc(example.name) + "</span>");
+  }
   function checksFor(st){
     S.a[st.id] = S.a[st.id] || {};
     st.groups.forEach(function(g){ if (!S.a[st.id][g.id]) S.a[st.id][g.id] = g.checks.map(function(){ return false; }); });
@@ -240,6 +254,12 @@
     return { sc: sc, cur: cur };
   }
   function phaseRungs(st){ return st.groups.map(function(g){ return { tag: g.meta, name: g.title }; }); }
+  // Agentic build and run: the weakest step, earliest first on ties. No gap when every step has at most one check missing.
+  function buildFocus(){
+    var st = stopById("build"), sc = st.groups.map(function(g){ return { g: g, s: score(st, g.id), m: g.checks.length }; });
+    var gap = sc.filter(function(x){ return x.s < x.m - 1; }).sort(function(a, b){ return a.s - b.s; })[0] || null;
+    return { st: st, sc: sc, gap: gap };
+  }
 
   // ---------- Plans ----------
   var PLANS = {};
@@ -302,12 +322,15 @@
 
   PLANS.agent = function(){
     var ph = stopById("phases"), F = phaseFocus(ph), cur = F.cur, g = ph.groups[cur], total = F.sc.reduce(function(a, x){ return a + x.s; }, 0);
+    var B = buildFocus(), bTotal = B.sc.reduce(function(a, x){ return a + x.s; }, 0), bMax = B.sc.reduce(function(a, x){ return a + x.m; }, 0);
     var scn = (S.a.scenarios || []).filter(function(s){ return s.n.trim(); }), ranked = scn.map(function(s, k){ return { s: s, k: k, q: quadOf(s) }; }).sort(function(a, b){ return QUAD[a.q].order - QUAD[b.q].order; });
     var top = ranked[0], vals = (S.a.value || []).map(function(id){ return stopById("value").options.filter(function(o){ return o.id === id; })[0]; });
     var sub = top ? "Start with <b>" + esc(top.s.n) + "</b>: a " + QUAD[top.q].name.toLowerCase() + ". Then focus on the " + g.title + " phase of the change." : "Focus on the " + g.title + " phase of the change.";
     return hero({ title: "Your Agentic Transformation plan", sub: sub, rungs: phaseRungs(ph), you: cur, youLabel: "Focus now",
-        scores: [[scn.length, scn.length === 1 ? "scenario rated" : "scenarios rated"], [total + " of 21", "change checks in place"], [vals.length, "value areas chosen"]] }) +
+        scores: [[scn.length, scn.length === 1 ? "scenario rated" : "scenarios rated"], [bTotal + " of " + bMax, "build and run checks"], [total + " of 21", "change checks in place"]] }) +
       sec("Your scenario priorities", "Placed on the prioritisation matrix by business impact and complexity.", '<div class="mx"><div>' + quadHTML(S.a.scenarios || []) + "</div><div>" + steps(ranked.map(function(r){ return [(r.k + 1) + ". " + esc(r.s.n), "<b>" + QUAD[r.q].name + ".</b> " + QUAD[r.q].text, ""]; })) + "</div></div>") +
+      sec("Build and run readiness", "From the Agent Builder and Agent 365 playbooks: designing, validating, governing and repeating agents.", bars(B.sc.map(function(x){ return { name: x.g.title, s: x.s, m: x.m }; })) +
+        (B.gap ? '<div class="gaps" style="margin-top:16px">' + gapCard(1, B.gap.g.title + " (" + B.gap.s + "/" + B.gap.m + ")", B.gap.g.head, B.gap.g.why, B.gap.g.checks.filter(function(_, j){ return !checksFor(B.st)[B.gap.g.id][j]; }), B.gap.g.res) + "</div>" : "")) +
       sec("Change readiness by phase", "Agent change is different: it transforms business processes, not just personal habits.", bars(F.sc.map(function(x){ return { name: x.g.meta + ": " + x.g.title, s: x.s, m: x.m }; }))) +
       sec("Focus now: " + g.title, "The first phase with gaps, with the key actions from the playbook.", '<div class="gaps">' + gapCard(1, g.meta + " (" + F.sc[cur].s + "/" + F.sc[cur].m + ")", g.head, g.why, g.checks.filter(function(_, j){ return !checksFor(ph)[g.id][j]; }), g.res, "Key actions") + "</div>") +
       (vals.length ? sec("How you'll show value", "Track from leading to lagging indicators: adoption first, then the operational KPI, then the business outcome.", '<div class="chain">' + vals.map(function(v){
@@ -363,7 +386,10 @@
       return ids;
     }
     if (JK === "work") return ["acm", "profitability"];
-    if (JK === "agent") { var cur = phaseFocus(stopById("phases")).cur; return cur <= 1 ? ["agent-dev", "acm", "co-dev"] : ["acm", "factory", "economics", "case-study"]; }
+    if (JK === "agent") {
+      var cur = phaseFocus(stopById("phases")).cur, gap = buildFocus().gap, BUILD = { design: "agent-dev", validate: "agent-dev", govern: "factory", repeat: "gtm" };
+      return (gap ? [BUILD[gap.g.id]] : []).concat(cur <= 1 ? ["agent-dev", "acm", "co-dev"] : ["acm", "factory", "economics", "case-study"]);
+    }
     return ["economics", "advisory-ubb"];
   }
   function svcSec(){

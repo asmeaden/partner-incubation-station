@@ -1,7 +1,8 @@
-/* Journey content for all four journeys, drawn from the three practice guides.
-   Each journey is a list of stops. Stop types: single, multi, groups (paged checklists), matrix, plan. */
+/* Journey content for all four journeys, drawn from the five source decks (see DECK_LIST in services.js).
+   Each journey is a list of stops. Stop types: single, multi, groups (paged checklists), matrix, plan.
+   JOURNEY_SOURCES records which deck and slides each stop and checklist came from. */
 (function () {
-  var K = "https://aka.ms/", GH = "https://github.com/microsoft/", HUB = "https://microsoft.github.io/Analytics-Hub/";
+  var K = "https://aka.ms/", GH = "https://github.com/microsoft/", HUB = "https://microsoft.github.io/Analytics-Hub/", L = "https://learn.microsoft.com/en-us/";
   var T = {
     pocKit: ["Cowork Proof of Value Kit", K + "CoworkPartnerKit", "Kit"],
     guide: ["Partner Practice Development Guide", K + "CopilotPartnerGuide", "Guide"],
@@ -39,7 +40,23 @@
     resist: ["Addressing resistance to agent adoption", null, "Guide"],
     feedback: ["Focus group and survey questions", null, "Template"],
     agentsRpt: ["Copilot Studio Agents Report", null, "Microsoft Learn"],
-    wti: ["Work Trend Index 2025: the Frontier Firm", null, "Research"]
+    wti: ["Work Trend Index 2025: the Frontier Firm", null, "Research"],
+    // Agent 365 Partner Playbook (slides 29, 56 to 58)
+    a365Hub: ["Agent 365 resource hub", "https://microsoft.github.io/agent-resources/agent365/", "Site"],
+    a365Desc: ["Agent 365 service description", L + "office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365", "Microsoft Learn"],
+    a365Registry: ["Agent Registry", L + "microsoft-365/admin/manage/agent-registry?view=o365-worldwide", "Microsoft Learn"],
+    a365Lifecycle: ["Agent lifecycle actions", L + "microsoft-365/admin/manage/agent-actions?view=o365-worldwide", "Microsoft Learn"],
+    a365Security: ["Agent 365 security", L + "security/security-for-ai/agent-365-security", "Microsoft Learn"],
+    a365Purview: ["Purview for Agent 365", L + "purview/ai-agent-365", "Microsoft Learn"],
+    a365Entra: ["Entra identity controls for agents", L + "microsoft-agent-365/admin/capabilities-entra", "Microsoft Learn"],
+    a365Dev: ["Agent 365 developer guidance", L + "microsoft-agent-365/developer/", "Microsoft Learn"],
+    a365Adoption: ["Agent 365 adoption and skilling", "https://adoption.microsoft.com/en-us/microsoft-agent-365/", "Site"],
+    marketplace: ["Microsoft Marketplace", "https://marketplace.microsoft.com/en-us/", "Site"],
+    // Agent Builder Playbook (slide 20 is public; the templates on slides 16 to 24 are internal only)
+    scenarioLib: ["Scenario Library", "https://adoption.microsoft.com/en-us/scenario-library/", "Site"],
+    sdd: ["Solution Design Document template", null, "Template"],
+    deployChk: ["Deployment validation checklist", null, "Checklist"],
+    solTemplates: ["Completed agent solution templates", null, "Templates"]
   };
 
   var CONCERNS = [
@@ -183,14 +200,29 @@
 
     /* ---------------- Agentic Transformation ---------------- */
     agent: {
-      name: "Agentic Transformation", short: "Agentic", group: "Practice Development", color: "var(--agent)", time: "About 15 minutes",
-      intro: "Pick the right agent scenario, then lead the people side of the change from pilot to scale.",
-      source: "Adoption and Change Management Playbook for Microsoft 365 Copilot agents", recStop: "phases",
-      via: "scenario, plan, implement, adopt, value",
-      out: "Your scenario priorities, where to focus now and how to show value",
+      name: "Agentic Transformation", short: "Agentic", group: "Practice Development", color: "var(--agent)", time: "About 20 minutes",
+      intro: "Pick the right agent scenario, check you're ready to build and run it, then lead the people side of the change from pilot to scale.",
+      source: "Agent Adoption and Change Playbook, Agent Builder Playbook and Agent 365 Partner Playbook", recStop: "phases",
+      via: "scenario, build and run, plan, implement, adopt, value",
+      out: "Your scenario priorities, build and run readiness, where to focus now and how to show value",
       stops: [
         { id: "scenarios", label: "Pick scenarios", type: "matrix",
           title: "Which agent scenarios are you considering?", sub: "Add up to three. Rate each for business impact and how complex it is to build and roll out. We'll place them on the prioritisation matrix." },
+        { id: "build", label: "Build and run", type: "groups", what: "step",
+          groups: [
+            { id: "design", meta: "Build and run 1", title: "Design the agent", head: "Turn a priority scenario into a build-ready design.", why: "Agreeing outcomes, architecture and Responsible AI up front reduces rework and gives everyone the same picture of what's being built.",
+              checks: ["I agree the business case, KPIs and feasibility of a scenario before we build.", "I document the agent's purpose, inputs and outputs, and how it orchestrates its work.", "I map the data sources, systems, APIs and connectors the agent depends on.", "I check the design against Responsible AI and governance standards, and get it signed off."],
+              res: [T.scenarioLib, T.sdd, T.a365Dev] },
+            { id: "validate", meta: "Build and run 2", title: "Build and validate", head: "Prototype, test with real users, then prove it's ready.", why: "Feedback from stakeholders and end users is how an agent's grounding, usability and performance get good enough for production.",
+              checks: ["I prototype against a prioritised scenario and iterate from user feedback.", "I tune grounding, usability and performance before launch.", "I validate the deployment plan, production environment and user onboarding.", "I track usage after launch and run a 30-day check on business impact."],
+              res: [T.deployChk, T.solTemplates, T.a365Hub] },
+            { id: "govern", meta: "Build and run 3", title: "Govern and operate with Agent 365", head: "Design trust at build time and enforce it at runtime.", why: "Trust isn't owned by one team. Guardrails, identity and monitoring keep agents safe as they move from build into everyday use.",
+              checks: ["Guardrails, tool scope and safety evaluations are built in before an agent ships.", "Each agent is approved for an environment, with a managed identity and scoped access.", "We monitor agent behaviour and protect the data it touches once it's live.", "Each agent has an operational owner, a response runbook and a rollback plan."],
+              res: [T.a365Desc, T.a365Registry, T.a365Security, T.a365Purview, T.a365Entra] },
+            { id: "repeat", meta: "Build and run 4", title: "Package and repeat", head: "Turn each engagement into a better, repeatable offer.", why: "Validating with each customer and separating reusable work from one-off work is how a single pilot becomes a practice.",
+              checks: ["I agree scope, access, baseline and success criteria with the customer before work starts.", "I capture accepted evidence and permission-cleared proof, not just a screenshot.", "I separate the reusable core from account-specific work after each engagement.", "Lessons from each pilot feed back into the offer and how we take it to market."],
+              res: [T.a365Lifecycle, T.marketplace, T.a365Adoption] }
+          ] },
         { id: "phases", label: "Change readiness", type: "groups", what: "phase",
           groups: [
             { id: "plan", meta: "Phase 1", title: "Plan", head: "Align the agent to priorities and prepare people.", why: "Agents change business processes, not just personal habits. Strong buy-in and clear measures before the build reduce resistance later.",
@@ -201,7 +233,7 @@
               res: [T.agentMgmt] },
             { id: "adopt", meta: "Phase 3", title: "Adopt", head: "Reinforce the new way of working.", why: "Without reinforcement, people drift back to workarounds. Leaders, managers and communities make the change stick.",
               checks: ["Leaders and managers visibly reinforce the new way of working.", "We seek employee feedback and act on it quickly.", "A community of practice or agent champions group is running.", "Employees know where to find refresher training and support."],
-              res: [T.resist, T.feedback] },
+              res: [T.resist, T.feedback, T.a365Adoption] },
             { id: "manage", meta: "Phase 4", title: "Manage", head: "Prove value and keep it safe.", why: "Value data keeps sponsors engaged; governance and performance monitoring keep employees' confidence.",
               checks: ["We compare value metrics before and after, and share the value story.", "The CoE monitors compliance, data access and misuse.", "We monitor technical performance with alerts.", "We keep employees updated and celebrate success stories."],
               res: [T.agentsRpt] },
@@ -295,5 +327,76 @@
         { id: "plan", label: "Your plan", type: "plan" }
       ]
     }
+  };
+
+  /* Where each stop and checklist came from: [deck key, slides, note]. Deck keys are in DECK_LIST (services.js).
+     A note means the content was written for the site rather than taken straight from a slide. */
+  window.JOURNEY_SOURCES = {
+    biz: {
+      level: [["ADV", "27"]],
+      flags: [["ADV", "4 to 14", "Statements written for the site, one for each capability"]],
+      "caps.discovery": [["ADV", "5"]], "caps.compete": [["ADV", "6"]], "caps.case": [["ADV", "8"]], "caps.usecase": [["ADV", "9"]],
+      "caps.task": [["ADV", "10"]], "caps.story": [["ADV", "11"]], "caps.cadence": [["ADV", "14"]],
+      seats: [["ADV", "25 to 26"]],
+      plan: [["ADV", "15 to 16", "Offer templates"], ["ADV", "19", "Learning sessions"]]
+    },
+    work: {
+      stage: [[null, "", "Written for the site: rollout stages aren't in a deck"]],
+      "phases.plan": [["ACM", "3, 7 to 10", "Phase names from the Copilot section; checks adapted for Copilot"]],
+      "phases.implement": [["ACM", "3", "Phase name only; checks written for the site"]],
+      "phases.adopt": [["ACM", "3", "Phase name only; checks written for the site"]],
+      "phases.manage": [["ACM", "3", "Phase name only; checks written for the site"]],
+      "phases.improve": [["ACM", "3", "Phase name only; checks written for the site"]],
+      measures: [["ACM", "3 to 4"]],
+      concerns: [["ACM", "41 to 44", "Adapted from the agent resistance guidance"]],
+      plan: [["ACM", "3 to 4"]]
+    },
+    agent: {
+      scenarios: [["ACM", "8 and 35"]],
+      "build.design": [["AB", "15 to 16"]], "build.validate": [["AB", "17 to 18"]],
+      "build.govern": [["A365", "13, 34 and 59"]], "build.repeat": [["A365", "43 and 51"]],
+      "phases.plan": [["ACM", "7 to 10"]], "phases.implement": [["ACM", "11 to 16"]], "phases.adopt": [["ACM", "17 to 21"]],
+      "phases.manage": [["ACM", "22 to 28"]], "phases.improve": [["ACM", "29 to 34"]],
+      concerns: [["ACM", "41 to 44"]], value: [["ACM", "9 and 40"]],
+      plan: [["ACM", "36 to 37", "Envisioning template"]]
+    },
+    fin: {
+      maturity: [["FIN", "5"]], modes: [["FIN", "2"]],
+      "services.plan": [["FIN", "4, 6, 8 to 20"]], "services.control": [["FIN", "4, 6, 21 to 32"]], "services.optimise": [["FIN", "4, 6, 33 to 50"]],
+      "skills.cost": [["ADV", "7"]], "skills.demand": [["ADV", "12"]], "skills.govern": [["ADV", "13"]],
+      plan: [["FIN", "51", "Next steps and the Learn module"]]
+    }
+  };
+
+  /* Example answers for the site map's example plans. Checklist strings: 1 = ticked, 0 = not ticked. */
+  window.JOURNEY_EXAMPLES = {
+    biz: [
+      { name: "Early-stage partner", who: "A Microsoft 365 reseller starting an advisory practice.", a: { pname: "Example: early-stage partner", level: 1, flags: ["discovery", "case"],
+        caps: { discovery: "1000", compete: "1100", "case": "0000", usecase: "1000", task: "1100", story: "0000", cadence: "0000" }, seats: ["lead", "sme"] } },
+      { name: "Established partner", who: "An advisory firm with repeatable offers, looking to grow.", a: { pname: "Example: established partner", level: 3, flags: ["cadence"],
+        caps: { discovery: "1111", compete: "1110", "case": "1111", usecase: "1101", task: "1110", story: "1101", cadence: "0100" }, seats: ["lead", "value", "sme", "process", "analytics"] } }
+    ],
+    work: [
+      { name: "Patchy rollout", who: "Licences are out, but habits haven't formed.", a: { pname: "Example: patchy rollout", stage: 3,
+        phases: { plan: "1100", implement: "1010", adopt: "0000", manage: "1000", improve: "0000" }, measures: ["usage"], concerns: ["jobs", "trust"] } },
+      { name: "Embedded rollout", who: "Copilot is part of daily work; planning the next wave.", a: { pname: "Example: embedded rollout", stage: 4,
+        phases: { plan: "1111", implement: "1111", adopt: "1110", manage: "1100", improve: "1000" }, measures: ["usage", "productivity", "sentiment"], concerns: ["fatigue"] } }
+    ],
+    agent: [
+      { name: "First agent", who: "Exploring a first agent with one customer.", a: { pname: "Example: first agent",
+        scenarios: [{ n: "HR self-service agent", i: "high", c: "low" }, { n: "Contract review agent", i: "high", c: "high" }],
+        build: { design: "1000", validate: "0000", govern: "0000", repeat: "0000" },
+        phases: { plan: "1100", implement: "00000", adopt: "0000", manage: "0000", improve: "0000" }, concerns: ["jobs", "data", "trust"], value: ["cost", "productivity"] } },
+      { name: "Scaling agents", who: "Several agents live; building a repeatable practice.", a: { pname: "Example: scaling agents",
+        scenarios: [{ n: "Finance reconciliation agent", i: "high", c: "high" }, { n: "IT helpdesk agent", i: "high", c: "low" }, { n: "Meeting notes agent", i: "low", c: "low" }],
+        build: { design: "1111", validate: "1110", govern: "1100", repeat: "1000" },
+        phases: { plan: "1111", implement: "11111", adopt: "1110", manage: "1000", improve: "0000" }, concerns: ["fatigue"], value: ["cost", "quality", "risk"] } }
+    ],
+    fin: [
+      { name: "Starting FinOps", who: "Customers can see spend but can't steer it.", a: { pname: "Example: starting FinOps", maturity: 1, modes: ["licensed", "cowork"],
+        services: { plan: "10000", control: "00000", optimise: "10000" }, skills: { cost: "1000", demand: "0000", govern: "1000" } } },
+      { name: "Growing FinOps practice", who: "Cost is attributed; moving to outcomes.", a: { pname: "Example: growing practice", maturity: 3, modes: ["cowork", "custom", "azure", "ops"],
+        services: { plan: "11100", control: "11110", optimise: "11000" }, skills: { cost: "1111", demand: "1100", govern: "1110" } } }
+    ]
   };
 })();
