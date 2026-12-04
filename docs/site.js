@@ -4,7 +4,7 @@
   var NAV = [
     ["practice", "Practice Development", "index.html#journeys", "Guided journeys that end in a plan"],
     ["fin", "FinOps", "area.html?a=fin", "Pricing, cost and consumption"],
-    ["cases", "Case Studies", "case-studies.html", "Proof points from partners"],
+    ["cases", "Case Studies", "case-studies.html", "Partner stories, and submit your own"],
     ["events", "Events", "events.html", "Webinars, clinics and workshops"],
     ["resources", "Resource Bank", "resources.html", "Every guide, tool and link"],
     ["about", "About us", "team.html", "Who we are and how we help"]

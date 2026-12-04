@@ -16,6 +16,7 @@
       <div class="crumb"><a href="index.html">Home</a> / Case Studies</div>
       <h1>Partners building real practices</h1>
       <p>How partners used the journeys, engagements and incubations to grow their AI practice, and what changed.</p>
+      <p style="margin-top:20px"><a class="btn amber" href="#submit">Submit a case study</a></p>
     </div>
   </section>
   <section style="padding-bottom:80px">
@@ -28,6 +29,31 @@
         <button class="chip" type="button" data-a="fin" aria-pressed="false">FinOps</button>
       </div>
       <div class="stories" id="stories"></div>
+    </div>
+  </section>
+  <section class="band white" id="submit">
+    <div class="wrap contact">
+      <div>
+        <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.06;margin:0 0 12px">Submit a case study</h2>
+        <p style="color:var(--ink-2);margin:0 0 14px">Delivered something you're proud of? Tell us about it. We'll work with you to turn it into a case study or proof point, and may feature it here.</p>
+        <ul class="chk" style="margin:0 0 14px">
+          <li>The customer's challenge, in their words if you can</li>
+          <li>What you built or delivered, and the Partner Incubation support you used</li>
+          <li>The result: numbers where you have them, and what changed for people</li>
+          <li>Permission from the customer before anything is published</li>
+        </ul>
+        <p style="color:var(--muted);font-size:14px;margin:0">Don't include personal or confidential customer data. We'll ask for detail once we've agreed what can be shared.</p>
+      </div>
+      <form class="form" id="csform" novalidate>
+        <div><label for="cn">Your name</label><input id="cn" autocomplete="name"></div>
+        <div><label for="cc">Company</label><input id="cc" autocomplete="organization"></div>
+        <div><label for="ca">Area</label><select id="ca"><option>Business Transformation</option><option>Workforce Transformation</option><option>Agentic Transformation</option><option>FinOps for AI</option><option>More than one</option></select></div>
+        <div><label for="cp">Can we name the customer?</label><select id="cp"><option>Not yet: we need to ask</option><option>Yes, they've agreed</option><option>No, it must stay anonymous</option></select></div>
+        <div class="full"><label for="ch">The challenge</label><textarea id="ch" placeholder="What problem did the customer need to solve?"></textarea></div>
+        <div class="full"><label for="cd">What you delivered</label><textarea id="cd" placeholder="The offer, agent or service, and any support from the team"></textarea></div>
+        <div class="full"><label for="co">The result</label><textarea id="co" placeholder="Measurable outcomes, such as time saved, adoption or cost, plus what changed for people"></textarea></div>
+        <div class="full"><button class="btn fade" type="submit">Submit case study</button> <span id="cssent" role="status" class="ph" hidden>Mock-up: form not connected yet.</span></div>
+      </form>
     </div>
   </section>
 </main>
@@ -53,6 +79,7 @@
     chips.forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
     el.querySelectorAll(".story").forEach(function(s){ s.hidden = c.dataset.a !== "all" && s.dataset.a !== c.dataset.a; });
   }); });
+  document.getElementById("csform").addEventListener("submit", function(e){ e.preventDefault(); document.getElementById("cssent").hidden = false; });
 })();
 </script>
 </body>
