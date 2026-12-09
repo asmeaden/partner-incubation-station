@@ -9,18 +9,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
-.sum div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.sum b{display:block;font-size:34px;line-height:1}
-.tbl{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:auto;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;font-size:12.5px;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);background:#fbfbfe}
-td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
-td a{font-weight:650;color:var(--biz)}
-td ul{margin:0;padding-left:18px}
-.list{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:26px}
-.list li{margin-bottom:8px}
-@media print{header.top,footer.site,.help-btn,.dock,.skip{display:none!important}}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none;counter-reset:s}
+.howto li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;counter-increment:s;position:relative}
+.howto li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--night);color:#fff;font-weight:750;font-size:14px;margin-bottom:10px}
+.howto b{display:block;font-size:15.5px;margin-bottom:4px}
+.howto span{font-size:14px;color:var(--ink-2)}
+.controls{position:sticky;top:64px;z-index:5;background:var(--bg,#f7f8fc);box-shadow:0 8px 18px -12px rgba(13,20,48,.25);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;display:grid;gap:10px}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.crow>.lbl{font-size:13px;font-weight:700;color:var(--muted);min-width:78px}
+.crow .search{flex:1 1 220px;max-width:320px;margin-left:auto}
+.progress{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2)}
+.progress .bar{flex:0 0 160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:#1f9d62;transition:width .3s}
+.group{margin:0 0 26px}
+.group>h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 10px}
+.group>h2 .n{font-size:13px;font-weight:650;color:var(--muted)}
+.group>h2 .sw{width:12px;height:12px;border-radius:4px;background:var(--g)}
+.svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.3fr);gap:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--g,var(--line));border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.svc.done{opacity:.72}
+.svc h3{font-size:16.5px;margin:0 0 6px;line-height:1.3}
+.svc h3 a{color:var(--ink)}
+.svc h4{font-size:12.5px;color:var(--muted);margin:0 0 6px;font-weight:700}
+.svc ul{margin:0;padding-left:0;list-style:none;font-size:14px}
+.svc ul li{margin-bottom:6px}
+.svc p{margin:0;font-size:14px;color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.atag{font-size:12px;font-weight:650;border-radius:999px;padding:1px 9px;color:#fff;background:var(--c)}
+.dk{display:inline-block;font-size:11.5px;font-weight:750;border-radius:6px;padding:1px 7px;color:#fff;background:var(--d,#6b7186);white-space:nowrap;margin-right:4px}
+.miss{color:#b3261e;font-weight:650}
+.review{display:grid;gap:8px;align-content:start}
+.review label.tick{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px;cursor:pointer}
+.review input[type=checkbox]{width:18px;height:18px;accent-color:#1f9d62}
+.review textarea{width:100%;min-height:62px;font:inherit;font-size:14px;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;resize:vertical}
+.fb{background:#fffaf0;border:1px dashed #e8c766;border-radius:10px;padding:9px 11px;font-size:14px;color:#5c4500}
+.gap{grid-template-columns:minmax(0,2.6fr) minmax(0,1.3fr)}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-2);border-radius:14px}
+.toast{margin-left:8px;font-size:13.5px;color:#1f7a4c;font-weight:650}
+@media (max-width:1000px){.howto{grid-template-columns:1fr 1fr}.svc,.gap{grid-template-columns:1fr}}
+@media (max-width:620px){.howto{grid-template-columns:1fr}.controls{position:static}.crow>.lbl{min-width:0;width:100%}}
+@media print{header.top,footer.site,.help-btn,.dock,.skip,.controls,.howto,.noprint{display:none!important}.svc{break-inside:avoid}}
 </style>
 </head>
 <body data-page="check">
@@ -29,29 +56,43 @@ td ul{margin:0;padding-left:18px}
     <div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> / Content check</div>
       <h1>Content check</h1>
-      <p>Internal and mock-up only. How each service on slide 5 of the FY27 overview deck maps to our five source decks, and what to feed back to the team. For where every journey step and link came from, see the <a href="site-map.html#src" style="color:inherit;text-decoration:underline">site map's Sources and links tab</a>. Remove this page before launch.</p>
+      <p>Internal and mock-up only. Check each service on the site against our five source decks, and tell us what's wrong or missing before launch. Remove this page before launch.</p>
     </div>
   </section>
-  <section style="padding-block:36px 80px">
+  <section style="padding-block:32px 80px">
     <div class="wrap">
-      <div class="sum" id="sum"></div>
-      <div class="tbl"><table><thead><tr><th>Service</th><th>Areas</th><th>Guide coverage</th><th>Where in the guides</th><th>Feed back to the team</th></tr></thead><tbody id="rows"></tbody></table></div>
-      <div class="list">
-        <h2 style="margin:0 0 10px;font-size:22px">Other gaps across the site</h2>
-        <ul>
-          <li><b>Links missing from the adoption playbook:</b> the prioritisation matrix, envisioning template, business case steps, resistance guide, focus group questions, Copilot Studio Agents Report, Agent Management Essentials and Work Trend Index are named without links.</li>
-          <li><b>Agent Builder Playbook (new in v9):</b> written for the team rather than partners. Its templates and agents (Solution Design Document, Scenario Validation Rubric, deployment validation checklist, completed solution templates, SAGE agent) sit on internal SharePoint or Teams, so partners can't open them. Can we publish partner versions? Its Spark, Activate and Express offers and funding table (slides 8 to 10) are FY26 details, so we haven't used them until the team confirms they're current.</li>
-          <li><b>Agent 365 Partner Playbook (new in v9):</b> fills part of the agent architecture, governance, co-sell checklist and proof-point gaps, and adds a new Build and run stop to the Agentic journey. It says it isn't a deep technical manual, so reusable build patterns and a full factory model are still missing. The customer pitch deck link needs a partner portal sign-in.</li>
-          <li><b>Named in the decks but not linked:</b> Copilot Credit Estimator (FinOps guide slides 9 and 18; Agent 365 slides 10 and 14) and Opportunity Qualification Framework (Agent 365 slide 53).</li>
-          <li><b>Workforce Transformation journey:</b> built from the short Copilot sections of the adoption playbook. A dedicated workforce guide would let it go deeper. A general Copilot adoption link is also needed.</li>
-          <li><b>FY27 maturity model:</b> named in the services list but not in our decks.</li>
-          <li><b>Group sessions:</b> every 1:many format is still to confirm, so the site shows formats, not dates.</li>
-          <li><b>Not shown on the site yet:</b> Workforce Transformation Offer Incubation (unconfirmed) and the four on-hold services: Business Value Practice Transformation, Agent Governance Enablement, Frontier Firm Playbook, and 1:Many Scaled Partner Enablement.</li>
-          <li><b>Older service names</b> in earlier decks: AI Advisory Practice Building Toolkit, Apps, Skills &amp; Plugins Co-Development and Workforce Transformation Incubation. The site uses the slide 5 names.</li>
-          <li><b>Still placeholder:</b> team names and roles, contact route, case studies and the walkthrough video.</li>
-          <li><b>Submit a case study form:</b> on the Case Studies page, but not connected. It needs a destination, such as a Microsoft Form or shared mailbox, an owner who replies, and a privacy notice before launch.</li>
-        </ul>
+      <h2 style="font-size:22px;margin:0 0 12px">How to use this page</h2>
+      <ol class="howto">
+        <li><b>Pick your part</b><span>Group by <b style="display:inline">Area</b> to check your service area, or by <b style="display:inline">Source deck</b> to check the deck you own.</span></li>
+        <li><b>Read each service</b><span>See which deck and slides it comes from, its self-serve links, and the question for the team in yellow.</span></li>
+        <li><b>Tick and add notes</b><span>Tick <b style="display:inline">Checked</b> when it's right, or write what needs changing. Your ticks and notes stay in this browser only.</span></li>
+        <li><b>Send your feedback</b><span>Select <b style="display:inline">Copy my feedback</b> and paste it into Teams or an email to the site owner.</span></li>
+      </ol>
+
+      <div class="controls noprint" id="controls">
+        <div class="crow" role="group" aria-label="Group by"><span class="lbl">Group by</span>
+          <button class="chip" type="button" data-group="area" aria-pressed="true">Area</button>
+          <button class="chip" type="button" data-group="deck" aria-pressed="false">Source deck</button>
+          <button class="chip" type="button" data-group="cover" aria-pressed="false">Coverage</button>
+          <input class="search" id="q" type="search" placeholder="Search services and notes" aria-label="Search services and notes">
+        </div>
+        <div class="crow" role="group" aria-label="Show"><span class="lbl">Show</span>
+          <button class="chip" type="button" data-show="all" aria-pressed="true">Everything</button>
+          <button class="chip" type="button" data-show="gaps" aria-pressed="false">Needs input</button>
+          <button class="chip" type="button" data-show="links" aria-pressed="false">Missing links</button>
+          <button class="chip" type="button" data-show="todo" aria-pressed="false">Not checked yet</button>
+        </div>
+        <div class="crow"><span class="lbl">Progress</span>
+          <span class="progress"><span class="bar"><i id="pbar"></i></span><span id="ptext"></span></span>
+          <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn fade" type="button" id="copy" style="padding:7px 14px;font-size:14px">Copy my feedback</button>
+            <button class="btn line" type="button" id="clear" style="padding:7px 14px;font-size:14px">Clear my ticks and notes</button>
+          </span><span class="toast" id="toast" role="status"></span>
+        </div>
       </div>
+
+      <div id="out"></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:24px">For where every journey step and link came from, see the <a href="site-map.html#src" style="color:var(--ink);text-decoration:underline">site map's Sources and links tab</a>.</p>
     </div>
   </section>
 </main>
@@ -60,17 +101,140 @@ td ul{margin:0;padding-left:18px}
 <script src="data/services.js"></script>
 <script>
 (function(){
-  var J = JOURNEYS, all = [REVIEW].concat(SERVICES), n = { covered: 0, partly: 0, none: 0 };
-  all.forEach(function(s){ n[s.cover]++; });
-  document.getElementById("sum").innerHTML = [["covered","Covered by our guides"],["partly","Partly covered"],["none","Not covered yet"]].map(function(x){
-    return '<div><b>' + n[x[0]] + '</b><span class="covpill ' + x[0] + '" style="margin:8px 0 0"><i></i>' + x[1] + "</span></div>";
-  }).join("");
-  document.getElementById("rows").innerHTML = all.map(function(s){
-    return '<tr><td><a href="service.html?s=' + s.id + '">' + s.name + "</a></td><td>" + (s.areas || ["biz","work","agent","fin"]).map(function(a){ return J[a].short; }).join(", ") +
-      '</td><td><span class="covpill ' + s.cover + '" style="margin:0"><i></i>' + COVER[s.cover] + "</span></td><td>" +
-      ((s.sources || []).length ? "<ul>" + s.sources.map(function(x){ return "<li>" + x[0] + ", " + x[1].toLowerCase() + ": " + x[2] + "</li>"; }).join("") + "</ul>" : "Nothing in our decks") +
-      "</td><td>" + (s.note || "No gaps") + "</td></tr>";
-  }).join("");
+  var J = JOURNEYS, AREAS = ["biz","work","agent","fin"];
+  var DK = {}, BYNAME = {}; DECK_LIST.forEach(function(d){ DK[d.key] = d; BYNAME[d.name] = d.key; });
+  var COVORDER = { none: 0, partly: 1, covered: 2 }, COVHEX = { none: "#e2574c", partly: "#e8b23a", covered: "#1f9d62" };
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function dk(k, slides){ return '<span class="dk" style="--d:' + DK[k].color + '" title="' + esc(DK[k].name) + '">' + k + (slides ? " " + esc(slides) : "") + "</span>"; }
+
+  /* Gaps that aren't tied to one service. areas/decks drive grouping and filtering. */
+  var GAPS = [
+    { id: "g-acm-links", t: "Links missing from the adoption playbook", areas: ["work","agent"], decks: ["ACM"], links: true,
+      x: "The prioritisation matrix, envisioning template, business case steps, resistance guide, focus group questions, Copilot Studio Agents Report, Agent Management Essentials and Work Trend Index are named without links." },
+    { id: "g-ab", t: "Agent Builder Playbook is written for the team", areas: ["agent"], decks: ["AB"], links: true,
+      x: "Its templates and agents (Solution Design Document, Scenario Validation Rubric, deployment validation checklist, completed solution templates, SAGE agent) sit on internal SharePoint or Teams. Can we publish partner versions? Its Spark, Activate and Express offers and funding table (slides 8 to 10) are FY26 details: are they still current?" },
+    { id: "g-a365", t: "Agent 365 Partner Playbook limits", areas: ["agent"], decks: ["A365"],
+      x: "It isn't a deep technical manual, so reusable build patterns and a full factory model are still missing. The customer pitch deck link needs a partner portal sign-in." },
+    { id: "g-named", t: "Named in the decks but not linked", areas: ["fin","agent","biz"], decks: ["FIN","A365"], links: true,
+      x: "Copilot Credit Estimator (FinOps guide slides 9 and 18; Agent 365 slides 10 and 14) and Opportunity Qualification Framework (Agent 365 slide 53)." },
+    { id: "g-work", t: "Workforce journey is thin", areas: ["work"], decks: ["ACM"], links: true,
+      x: "Built from the short Copilot sections of the adoption playbook. A dedicated workforce guide would let it go deeper. A general Copilot adoption link is also needed." },
+    { id: "g-maturity", t: "FY27 maturity model", areas: ["biz"], decks: [],
+      x: "Named in the services list but not in our decks." },
+    { id: "g-sessions", t: "Group session dates", areas: AREAS, decks: [],
+      x: "Every 1:many format is still to confirm, so the site shows formats, not dates." },
+    { id: "g-hidden", t: "Services not shown on the site yet", areas: ["work","agent","biz"], decks: [],
+      x: "Workforce Transformation Offer Incubation (unconfirmed) and the four on-hold services: Business Value Practice Transformation, Agent Governance Enablement, Frontier Firm Playbook, and 1:Many Scaled Partner Enablement." },
+    { id: "g-names", t: "Older service names", areas: ["biz","work","agent"], decks: [],
+      x: "Earlier decks use AI Advisory Practice Building Toolkit, Apps, Skills & Plugins Co-Development and Workforce Transformation Incubation. The site uses the slide 5 names." },
+    { id: "g-placeholder", t: "Still placeholder", areas: AREAS, decks: [],
+      x: "Team names and roles, contact route, case studies and the walkthrough video." },
+    { id: "g-forms", t: "Forms not connected", areas: AREAS, decks: [],
+      x: "Talk to the team and Submit a case study need a destination, such as a Microsoft Form or shared mailbox, an owner who replies, and a privacy notice." }
+  ];
+
+  var items = [REVIEW].concat(SERVICES).map(function(s){
+    var decks = []; (s.sources || []).forEach(function(x){ var k = BYNAME[x[0]]; if (k && decks.indexOf(k) < 0) decks.push(k); });
+    var self = s.self || [], missing = self.filter(function(r){ return !r[1]; });
+    return { kind: "svc", id: s.id, s: s, areas: s.areas || AREAS, decks: decks, cover: s.cover, missing: missing, needs: !!s.note || s.cover !== "covered" };
+  }).concat(GAPS.map(function(g){ return { kind: "gap", id: g.id, g: g, areas: g.areas, decks: g.decks, cover: "gap", missing: g.links ? [1] : [], needs: true }; }));
+
+  // Ticks and notes live in this browser only
+  var KEY = "pis-check-v10", st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function rec(id){ return st[id] = st[id] || { ok: false, note: "" }; }
+
+  var view = { group: "area", show: "all", q: "" };
+
+  function card(it, gcol){
+    var r = st[it.id] || {}, head;
+    if (it.kind === "svc") {
+      var s = it.s;
+      head = '<div><h3><a href="service.html?s=' + s.id + '">' + esc(s.name) + '</a></h3><span class="covpill ' + s.cover + '" style="margin:0"><i></i>' + COVER[s.cover] + '</span><div class="tags">' +
+        it.areas.map(function(a){ return '<span class="atag" style="--c:' + J[a].color + '">' + J[a].short + "</span>"; }).join("") + "</div></div>" +
+        '<div><h4>Where it comes from</h4>' + ((s.sources || []).length ? "<ul>" + s.sources.map(function(x){ var k = BYNAME[x[0]]; return "<li>" + (k ? dk(k, x[1].replace(/^Slides? /, "")) : esc(x[0]) + " ") + esc(x[2]) + "</li>"; }).join("") + "</ul>" : '<p class="miss">Nothing in our decks</p>') +
+        '<h4 style="margin-top:10px">Self-serve links</h4><p>' + ((s.self || []).length ? (s.self.length - it.missing.length) + " linked" + (it.missing.length ? ', <span class="miss">' + it.missing.length + " to confirm: " + it.missing.map(function(m){ return esc(m[0]); }).join(", ") + "</span>" : "") : '<span class="miss">None yet</span>') + "</p></div>";
+    } else {
+      var g = it.g;
+      head = '<div><h3>' + esc(g.t) + '</h3><p>' + esc(g.x) + '</p><div class="tags">' + it.areas.map(function(a){ return '<span class="atag" style="--c:' + J[a].color + '">' + J[a].short + "</span>"; }).join("") + it.decks.map(function(k){ return dk(k); }).join("") + "</div></div>";
+    }
+    var fb = it.kind === "svc" && it.s.note ? '<div class="fb"><b>For the team:</b> ' + esc(it.s.note) + "</div>" : "";
+    return '<article class="svc' + (it.kind === "gap" ? " gap" : "") + (r.ok ? " done" : "") + '" style="--g:' + gcol + '" data-id="' + it.id + '">' + head +
+      '<div class="review">' + fb + '<label class="tick"><input type="checkbox" data-ok' + (r.ok ? " checked" : "") + "> Checked</label>" +
+      '<label class="sr" for="n-' + it.id + '">Notes</label><textarea id="n-' + it.id + '" data-note placeholder="What needs changing? Leave blank if it\'s right.">' + esc(r.note || "") + "</textarea></div></article>";
+  }
+
+  function visible(it){
+    var r = st[it.id] || {};
+    if (view.show === "gaps" && !it.needs) return false;
+    if (view.show === "links" && !it.missing.length) return false;
+    if (view.show === "todo" && r.ok) return false;
+    if (view.q) { var hay = (it.kind === "svc" ? it.s.name + " " + (it.s.note || "") + " " + it.s.desc : it.g.t + " " + it.g.x) + " " + (r.note || ""); if (hay.toLowerCase().indexOf(view.q) < 0) return false; }
+    return true;
+  }
+  function sorted(list){ return list.slice().sort(function(a, b){ return (a.kind === "gap") - (b.kind === "gap") || (COVORDER[a.cover] || 0) - (COVORDER[b.cover] || 0) || (a.kind === "svc" ? a.s.name : a.g.t).localeCompare(b.kind === "svc" ? b.s.name : b.g.t); }); }
+
+  function groups(){
+    if (view.group === "area") return AREAS.map(function(a){ return { t: J[a].name, c: J[a].color, list: items.filter(function(it){ return it.areas.indexOf(a) >= 0; }) }; });
+    if (view.group === "deck") return DECK_LIST.map(function(d){ return { t: d.name, c: d.color, key: d.key, list: items.filter(function(it){ return it.decks.indexOf(d.key) >= 0; }) }; })
+      .concat([{ t: "Not in any deck", c: "#e2574c", list: items.filter(function(it){ return !it.decks.length; }) }]);
+    return [["none","Not in our guides yet"],["partly","Partly in our guides"],["covered","From our guides"],["gap","Other gaps across the site"]].map(function(x){
+      return { t: x[1], c: COVHEX[x[0]] || "#6b7186", list: items.filter(function(it){ return it.cover === x[0]; }) }; });
+  }
+
+  function draw(){
+    var html = "", shown = 0;
+    groups().forEach(function(g){
+      var list = sorted(g.list.filter(visible)); if (!list.length) return; shown += list.length;
+      var done = g.list.filter(function(it){ return (st[it.id] || {}).ok; }).length;
+      html += '<section class="group" style="--g:' + g.c + '"><h2><span class="sw"></span>' + (g.key ? dk(g.key) : "") + esc(g.t) + '<span class="n">' + done + " of " + g.list.length + " checked</span></h2>" + list.map(function(it){ return card(it, g.c); }).join("") + "</section>";
+    });
+    document.getElementById("out").innerHTML = html || '<div class="empty">Nothing matches. Try another filter, or clear the search.</div>';
+    progress();
+  }
+  function progress(){
+    var n = items.length, d = items.filter(function(it){ return (st[it.id] || {}).ok; }).length, notes = items.filter(function(it){ return ((st[it.id] || {}).note || "").trim(); }).length;
+    document.getElementById("pbar").style.width = Math.round(d / n * 100) + "%";
+    document.getElementById("ptext").textContent = d + " of " + n + " checked, " + notes + (notes === 1 ? " note" : " notes");
+  }
+
+  document.getElementById("controls").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    var k = b.dataset.group ? "group" : "show";
+    view[k] = b.dataset[k];
+    document.querySelectorAll(".chip[data-" + k + "]").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+    draw();
+  });
+  document.getElementById("q").addEventListener("input", function(){ view.q = this.value.trim().toLowerCase(); draw(); });
+  var out = document.getElementById("out");
+  out.addEventListener("change", function(e){
+    if (!e.target.matches("[data-ok]")) return;
+    var id = e.target.closest("[data-id]").dataset.id; rec(id).ok = e.target.checked; save();
+    // The same item can appear in several groups, so redraw to keep them in step
+    draw();
+  });
+  out.addEventListener("input", function(e){
+    if (!e.target.matches("[data-note]")) return;
+    var id = e.target.closest("[data-id]").dataset.id; rec(id).note = e.target.value; save(); progress();
+    out.querySelectorAll('[data-id="' + id + '"] [data-note]').forEach(function(t){ if (t !== e.target) t.value = e.target.value; });
+  });
+
+  function toast(t){ var el = document.getElementById("toast"); el.textContent = t; setTimeout(function(){ el.textContent = ""; }, 3500); }
+  document.getElementById("copy").addEventListener("click", function(){
+    var lines = ["Partner Incubation Station: content check feedback", ""], checked = [];
+    items.forEach(function(it){
+      var r = st[it.id] || {}, name = it.kind === "svc" ? it.s.name : it.g.t;
+      if ((r.note || "").trim()) lines.push("- " + name + (r.ok ? " (checked)" : "") + ": " + r.note.trim());
+      else if (r.ok) checked.push(name);
+    });
+    if (lines.length === 2 && !checked.length) { toast("Tick or add a note first."); return; }
+    if (checked.length) lines.push("", "Checked, no changes: " + checked.join("; "));
+    var text = lines.join("\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){ toast("Copied. Paste it into Teams or an email."); }, function(){ window.prompt("Copy your feedback:", text); });
+  });
+  document.getElementById("clear").addEventListener("click", function(){ if (confirm("Clear all your ticks and notes on this page?")) { st = {}; save(); draw(); } });
+
+  draw();
 })();
 </script>
 </body>
